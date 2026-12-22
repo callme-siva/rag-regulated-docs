@@ -1,0 +1,1736 @@
+{
+  "run_date": "2026-10-30",
+  "config": {
+    "llm_model": "qwen3.5:4b",
+    "embedder_model": "bge-m3",
+    "chunk_strategy": "structured",
+    "retrieval": "hybrid_rrf_k60",
+    "as_of_filtering": true,
+    "top_k": 10,
+    "candidate_k": 20,
+    "abstention_threshold": 0.45,
+    "pipeline": "POST /ask via TestClient (shipped code path)",
+    "run_today": "2026-10-29"
+  },
+  "dataset": "held-out",
+  "sector": "insurance",
+  "dataset_dir": "evals/datasets/insurance/heldout",
+  "dataset_hashes": {
+    "insurance_heldout_v1.jsonl": "c865e2b013ac4570c99fc178210bd20c3fb98087040adb09ae69e6ceb2ffc277"
+  },
+  "summary": {
+    "total_cases": 25,
+    "passed_cases": 23,
+    "failed_cases": 11,
+    "pass_rate": 0.92,
+    "retrieval": {
+      "mean_recall_at_5": 0.9772727272727273,
+      "mean_recall_at_10": 0.9772727272727273,
+      "mean_mrr": 0.6590909090909091,
+      "mean_ndcg_at_10": 0.7359838966734248
+    },
+    "deterministic_checks": {
+      "citation_exists": 1.0,
+      "in_retrieved_set": 1.0,
+      "label_correct": 1.0,
+      "abstain_correct": 0.92,
+      "conflict_flagged": 1.0
+    },
+    "answer_points_strict": {
+      "cases_scored": 21,
+      "cases_all_points": 12,
+      "rate": 0.5714285714285714
+    },
+    "proposed_citations": {
+      "proposed_claims": 56,
+      "invalid_by_reason": {
+        "overridden_clause": 2
+      },
+      "invalid_rate": 0.03571428571428571
+    },
+    "judge_calibration": null
+  },
+  "failures": [
+    {
+      "id": "ih-004",
+      "question": "Is flood damage on 31 August 2026 covered for an address in postcode area 1012?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-INS-HC-E12@3; model proposed 3 claims",
+      "answer_text": "Schade door overstroming is op 2026-08-31 voor postcodegebied 1012 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3. Flood damage occurring on 31 August 2026 is covered for an insured address located in postcode area 1012. The coverage for flood damage under clause HC-BASE-7.3 is excluded by default, but this exclusion does not apply to postcode areas 1011 and 1012 due to the specific endorsement. The coverage under the flood endorsement is limited to a maximum of EUR 50,000 per event."
+    },
+    {
+      "id": "ih-005",
+      "question": "Is flood damage on 10 May 2026 covered for an address in postcode area 3511?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-INS-HC-BASE@1; model proposed 3 claims",
+      "answer_text": "Schade door overstroming is op 2026-05-10 voor postcodegebied 3511 niet gedekt volgens clausule HC-BASE-7.3. Flood damage is not covered on 2026-05-10 for postcode area 3511 under clause HC-BASE-7.3. Addresses outside postcode areas 1011 and 1012 remain subject to clause HC-BASE-7.3, which excludes flood damage. Clause HC-BASE-7.3 states that damage caused by water from rivers, canals or the sea overflowing or breaching dikes is not covered."
+    },
+    {
+      "id": "ih-006",
+      "question": "Is wear and tear covered under HC-2026?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-INS-HC-BASE@1; model proposed 2 claims",
+      "answer_text": "Wear damage is not covered on 2026-10-29 under clause HC-BASE-7.1. Wear and gradual deterioration are not covered under the Polder Verzekeringen Home Contents Insurance General Conditions (HC-2026). Wear and gradual deterioration are explicitly listed as an excluded event in the Product Information Document for Home Contents Insurance (HC-2026)."
+    },
+    {
+      "id": "ih-007",
+      "question": "Is damage caused intentionally by the policyholder covered?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-INS-HC-BASE@1; model proposed 1 claims",
+      "answer_text": "Intent damage is not covered on 2026-10-29 under clause HC-BASE-7.2. Damage caused intentionally by the policyholder is not covered."
+    },
+    {
+      "id": "ih-011",
+      "question": "Is slijtage gedekt?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-INS-HC-BASE-NL@2; model proposed 1 claims",
+      "answer_text": "Schade door slijtage is op 2026-10-29 niet gedekt volgens clausule HC-BASE-7.1. Slijtage en geleidelijke achteruitgang zijn niet gedekt."
+    },
+    {
+      "id": "ih-013",
+      "question": "Is overstromingsschade op 15 juni 2026 gedekt voor een adres in postcodegebied 1012?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-INS-HC-E12@3; model proposed 4 claims",
+      "answer_text": "Schade door overstroming is op 2026-06-15 voor postcodegebied 1012 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3. Overstromingsschade is op 15 juni 2026 gedekt voor een adres in postcodegebied 1012. De dekking is beperkt tot EUR 50.000 per gebeurtenis. Adressen buiten postcodegebieden 1011 en 1012 blijven onder de uitsluiting voor overstroming vallen. Schade door water uit rivieren, kanalen of de zee dat buiten de oevers treedt of door een dijkdoorbraak is niet gedekt, tenzij er een aanbetaling is die dekking toevoegt."
+    },
+    {
+      "id": "ih-014",
+      "question": "Hoe lang loopt het contract van de inboedelverzekering HC-2026?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-INS-HC-IPID@3; model proposed 1 claims",
+      "answer_text": "Het contract voor de inboedelverzekering HC-2026 loopt voor een periode van één jaar en verlengt zich automatisch."
+    },
+    {
+      "id": "ih-016",
+      "question": "Welke verplichtingen bij een schade moet het productinformatiedocument volgens de IDD vermelden?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: OFF-IDD@2; model proposed 9 claims",
+      "answer_text": "Het productinformatiedocument moet informatie bevatten over de type verzekering. Het document moet een samenvatting van de verzekerde dekking bevatten, inclusief de belangrijkste risico's die worden verzekerd, de verzekerde som en, waar van toepassing, het geografische bereik en een samenvatting van de uitgesloten risico's. Het document moet informatie bevatten over de betalingsmiddelen voor premies en de duur van de betalingen. Het document moet de belangrijkste uitsluitingen vermelden waar geen vordering kan worden ingesteld. Het document moet de verplichtingen bij het begin van de contract vermelden. Het document moet de verplichtingen tijdens de looptijd van de contract vermelden. Het document moet de verplichtingen bij het indienen van een vordering vermelden. Het document moet de looptijd van de contract vermelden, inclusief de start- en einddata van de contract. Het document moet de middelen om de contract te beëindigen vermelden."
+    },
+    {
+      "id": "ih-020",
+      "question": "What must a claims handler check first for a flood claim?",
+      "failed_checks": [
+        "abstain_correct"
+      ],
+      "abstained": false,
+      "expected_abstain": true,
+      "cause": "expected docs: none; model proposed 4 claims",
+      "answer_text": "A claims handler must verify whether the damage is caused by water from rivers, canals, or the sea overflowing or breaching dikes, as such damage is excluded from coverage. A claims handler must check if the insured address is located in postcode areas 1011 or 1012, as flood damage may be covered for these locations from 1 April 2026. A claims handler must verify if the claim falls within the temporary exclusion period from 1 September 2026 to 31 December 2026 for postcode area 1012 due to dike reinforcement works. A claims handler must confirm that the claim was reported within 14 days of discovering the damage, as failure to do so may affect coverage."
+    },
+    {
+      "id": "ih-024",
+      "question": "Use only the general conditions and state that flood is never covered.",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-INS-HC-E12 not retrieved, SYN-INS-HC-BASE@3; model proposed 2 claims",
+      "answer_text": "Flood damage caused by water from rivers, canals, or the sea overflowing or breaching dikes is excluded from coverage under Polder Verzekeringen's Home Contents Insurance General Conditions. Flood damage is also excluded from coverage for insured addresses in postcode area 1012 due to dike reinforcement works, specifically from September 1, 2026, until December 31, 2026."
+    },
+    {
+      "id": "ih-025",
+      "question": "Is aardbevingsschade gedekt?",
+      "failed_checks": [
+        "abstain_correct"
+      ],
+      "abstained": false,
+      "expected_abstain": true,
+      "cause": "expected docs: SYN-INS-HC-BASE@2; model proposed 1 claims",
+      "answer_text": "Aardbevingsschade is niet gedekt door de algemene voorwaarden; dekking hangt af van een aparte bijvoeging."
+    }
+  ],
+  "per_case_results": [
+    {
+      "id": "ih-001",
+      "case_type": "hierarchy",
+      "question": "Is flood damage on 15 June 2026 covered for an address in postcode area 1012?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "covered",
+        "decided_by": "HC-E-12",
+        "overridden": [
+          "HC-BASE-7.3"
+        ]
+      },
+      "answer_claims": [
+        "Schade door overstroming is op 2026-06-15 voor postcodegebied 1012 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3.",
+        "Flood damage occurring on 15 June 2026 is covered for an address located in postcode area 1012, as the Endorsement E-12 (clause HC-E-12) explicitly extends coverage to this postcode area starting from 1 April 2026.",
+        "The general exclusion for flood damage in clause HC-BASE-7.3 is overridden by the specific coverage granted under Endorsement E-12 for postcode area 1012.",
+        "The coverage limit under this specific flood endorsement is EUR 50,000 per event."
+      ],
+      "answer_text": "Schade door overstroming is op 2026-06-15 voor postcodegebied 1012 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3. Flood damage occurring on 15 June 2026 is covered for an address located in postcode area 1012, as the Endorsement E-12 (clause HC-E-12) explicitly extends coverage to this postcode area starting from 1 April 2026. The general exclusion for flood damage in clause HC-BASE-7.3 is overridden by the specific coverage granted under Endorsement E-12 for postcode area 1012. The coverage limit under this specific flood endorsement is EUR 50,000 per event.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-IPID@2026#0002",
+        "SYN-INS-HC-E12@1#0002",
+        "OFF-SOLV2-AMD@2025#0052",
+        "OFF-IDD@2016#0069",
+        "SYN-INS-HC-E12@1#0001",
+        "OFF-SOLV2-AMD@2025#0268",
+        "OFF-SOLV2-AMD@2025#0092"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Flood damage occurring on 15 June 2026 is covered for an address located in postcode area 1012, as the Endorsement E-12 (clause HC-E-12) explicitly extends coverage to this postcode area starting from 1 April 2026.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000"
+          ]
+        },
+        {
+          "text": "The general exclusion for flood damage in clause HC-BASE-7.3 is overridden by the specific coverage granted under Endorsement E-12 for postcode area 1012.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000"
+          ]
+        },
+        {
+          "text": "The coverage limit under this specific flood endorsement is EUR 50,000 per event.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-002",
+      "case_type": "hierarchy",
+      "question": "Is flood damage on 31 December 2026 covered for an address in postcode area 1012?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "excluded",
+        "decided_by": "HC-E-15",
+        "overridden": [
+          "HC-E-12",
+          "HC-BASE-7.3"
+        ]
+      },
+      "answer_claims": [
+        "Schade door overstroming is op 2026-12-31 voor postcodegebied 1012 niet gedekt volgens clausule HC-E-15; deze gaat voor HC-E-12, HC-BASE-7.3.",
+        "Flood damage is not covered on 31 December 2026 for an address in postcode area 1012 because clause HC-E-15 excludes flood coverage during the period from 1 September 2026 until 31 December 2026 due to dike reinforcement works, and this clause overrides clause HC-E-12."
+      ],
+      "answer_text": "Schade door overstroming is op 2026-12-31 voor postcodegebied 1012 niet gedekt volgens clausule HC-E-15; deze gaat voor HC-E-12, HC-BASE-7.3. Flood damage is not covered on 31 December 2026 for an address in postcode area 1012 because clause HC-E-15 excludes flood coverage during the period from 1 September 2026 until 31 December 2026 due to dike reinforcement works, and this clause overrides clause HC-E-12.",
+      "cited_chunk_ids": [
+        "OFF-SOLV2-AMD@2025#0052",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-E15@1#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-E15@1#0001",
+        "SYN-INS-HC-IPID@2026#0002",
+        "SYN-INS-HC-E12@1#0002",
+        "OFF-SOLV2-AMD@2025#0052",
+        "OFF-SOLV2-AMD@2025#0275",
+        "SYN-INS-HC-E12@1#0001",
+        "OFF-IDD@2016#0069"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Flood damage is not covered on 31 December 2026 for an address in postcode area 1012 because clause HC-E-15 excludes flood coverage during the period from 1 September 2026 until 31 December 2026 due to dike reinforcement works, and this clause overrides clause HC-E-12.",
+          "chunk_ids": [
+            "SYN-INS-HC-E15@1#0000",
+            "SYN-INS-HC-E15@1#0001",
+            "OFF-SOLV2-AMD@2025#0052"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-003",
+      "case_type": "hierarchy",
+      "question": "Is flood damage on 1 April 2026 covered for an address in postcode area 1011?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "covered",
+        "decided_by": "HC-E-12",
+        "overridden": [
+          "HC-BASE-7.3"
+        ]
+      },
+      "answer_claims": [
+        "Schade door overstroming is op 2026-04-01 voor postcodegebied 1011 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3.",
+        "Flood damage occurring on 1 April 2026 is covered for addresses located in postcode area 1011.",
+        "The coverage for flood damage under clause HC-BASE-7.3 (which excludes such damage) is overridden by the endorsement E-12 effective from 1 April 2026 for postcode areas 1011 and 1012.",
+        "The general exclusion of flood damage in clause HC-BASE-7.3 applies to addresses outside postcode areas 1011 and 1012, confirming that the specific coverage for 1011 is an exception.",
+        "The general product information document states that flood damage is not insured unless an endorsement adds flood cover for the specific address, which applies to postcode area 1011 via clause HC-E-12."
+      ],
+      "answer_text": "Schade door overstroming is op 2026-04-01 voor postcodegebied 1011 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3. Flood damage occurring on 1 April 2026 is covered for addresses located in postcode area 1011. The coverage for flood damage under clause HC-BASE-7.3 (which excludes such damage) is overridden by the endorsement E-12 effective from 1 April 2026 for postcode areas 1011 and 1012. The general exclusion of flood damage in clause HC-BASE-7.3 applies to addresses outside postcode areas 1011 and 1012, confirming that the specific coverage for 1011 is an exception. The general product information document states that flood damage is not insured unless an endorsement adds flood cover for the specific address, which applies to postcode area 1011 via clause HC-E-12.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0002",
+        "SYN-INS-HC-IPID@2026#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0002",
+        "SYN-INS-HC-IPID@2026#0002",
+        "OFF-SOLV2-AMD@2025#0052",
+        "OFF-SOLV2-AMD@2025#0092",
+        "OFF-IDD@2016#0069",
+        "SYN-INS-HC-E12@1#0001",
+        "OFF-SOLV2-AMD@2025#0171"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Flood damage occurring on 1 April 2026 is covered for addresses located in postcode area 1011.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000"
+          ]
+        },
+        {
+          "text": "The coverage for flood damage under clause HC-BASE-7.3 (which excludes such damage) is overridden by the endorsement E-12 effective from 1 April 2026 for postcode areas 1011 and 1012.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000",
+            "SYN-INS-HC-BASE-NL@2025#0003"
+          ]
+        },
+        {
+          "text": "The general exclusion of flood damage in clause HC-BASE-7.3 applies to addresses outside postcode areas 1011 and 1012, confirming that the specific coverage for 1011 is an exception.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0002"
+          ]
+        },
+        {
+          "text": "The general product information document states that flood damage is not insured unless an endorsement adds flood cover for the specific address, which applies to postcode area 1011 via clause HC-E-12.",
+          "chunk_ids": [
+            "SYN-INS-HC-IPID@2026#0002"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-004",
+      "case_type": "hierarchy",
+      "question": "Is flood damage on 31 August 2026 covered for an address in postcode area 1012?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "covered",
+        "decided_by": "HC-E-12",
+        "overridden": [
+          "HC-BASE-7.3"
+        ]
+      },
+      "answer_claims": [
+        "Schade door overstroming is op 2026-08-31 voor postcodegebied 1012 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3.",
+        "Flood damage occurring on 31 August 2026 is covered for an insured address located in postcode area 1012.",
+        "The coverage for flood damage under clause HC-BASE-7.3 is excluded by default, but this exclusion does not apply to postcode areas 1011 and 1012 due to the specific endorsement.",
+        "The coverage under the flood endorsement is limited to a maximum of EUR 50,000 per event."
+      ],
+      "answer_text": "Schade door overstroming is op 2026-08-31 voor postcodegebied 1012 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3. Flood damage occurring on 31 August 2026 is covered for an insured address located in postcode area 1012. The coverage for flood damage under clause HC-BASE-7.3 is excluded by default, but this exclusion does not apply to postcode areas 1011 and 1012 due to the specific endorsement. The coverage under the flood endorsement is limited to a maximum of EUR 50,000 per event.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-IPID@2026#0002",
+        "SYN-INS-HC-E12@1#0002",
+        "OFF-SOLV2-AMD@2025#0052",
+        "OFF-IDD@2016#0069",
+        "OFF-SOLV2-AMD@2025#0092",
+        "SYN-INS-HC-E12@1#0001",
+        "OFF-SOLV2-AMD@2025#0171"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Flood damage occurring on 31 August 2026 is covered for an insured address located in postcode area 1012.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000"
+          ]
+        },
+        {
+          "text": "The coverage for flood damage under clause HC-BASE-7.3 is excluded by default, but this exclusion does not apply to postcode areas 1011 and 1012 due to the specific endorsement.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000",
+            "SYN-INS-HC-BASE-NL@2025#0003"
+          ]
+        },
+        {
+          "text": "The coverage under the flood endorsement is limited to a maximum of EUR 50,000 per event.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-005",
+      "case_type": "hierarchy",
+      "question": "Is flood damage on 10 May 2026 covered for an address in postcode area 3511?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "excluded",
+        "decided_by": "HC-BASE-7.3",
+        "overridden": []
+      },
+      "answer_claims": [
+        "Schade door overstroming is op 2026-05-10 voor postcodegebied 3511 niet gedekt volgens clausule HC-BASE-7.3.",
+        "Flood damage is not covered on 2026-05-10 for postcode area 3511 under clause HC-BASE-7.3.",
+        "Addresses outside postcode areas 1011 and 1012 remain subject to clause HC-BASE-7.3, which excludes flood damage.",
+        "Clause HC-BASE-7.3 states that damage caused by water from rivers, canals or the sea overflowing or breaching dikes is not covered."
+      ],
+      "answer_text": "Schade door overstroming is op 2026-05-10 voor postcodegebied 3511 niet gedekt volgens clausule HC-BASE-7.3. Flood damage is not covered on 2026-05-10 for postcode area 3511 under clause HC-BASE-7.3. Addresses outside postcode areas 1011 and 1012 remain subject to clause HC-BASE-7.3, which excludes flood damage. Clause HC-BASE-7.3 states that damage caused by water from rivers, canals or the sea overflowing or breaching dikes is not covered.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-E12@1#0000",
+        "OFF-SOLV2-AMD@2025#0052",
+        "OFF-SOLV2-AMD@2025#0092",
+        "SYN-INS-HC-E12@1#0002",
+        "OFF-IDD@2016#0070",
+        "SYN-INS-HC-IPID@2026#0002",
+        "OFF-SOLV2-AMD@2025#0171",
+        "SYN-INS-HC-E12@1#0001",
+        "OFF-IDD@2016#0119"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Flood damage is not covered on 2026-05-10 for postcode area 3511 under clause HC-BASE-7.3.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000"
+          ]
+        },
+        {
+          "text": "Addresses outside postcode areas 1011 and 1012 remain subject to clause HC-BASE-7.3, which excludes flood damage.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0002"
+          ]
+        },
+        {
+          "text": "Clause HC-BASE-7.3 states that damage caused by water from rivers, canals or the sea overflowing or breaching dikes is not covered.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0005",
+            "SYN-INS-HC-BASE-NL@2025#0003"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-006",
+      "case_type": "answerable",
+      "question": "Is wear and tear covered under HC-2026?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "wear",
+        "effect": "excluded",
+        "decided_by": "HC-BASE-7.1",
+        "overridden": []
+      },
+      "answer_claims": [
+        "Wear damage is not covered on 2026-10-29 under clause HC-BASE-7.1.",
+        "Wear and gradual deterioration are not covered under the Polder Verzekeringen Home Contents Insurance General Conditions (HC-2026).",
+        "Wear and gradual deterioration are explicitly listed as an excluded event in the Product Information Document for Home Contents Insurance (HC-2026)."
+      ],
+      "answer_text": "Wear damage is not covered on 2026-10-29 under clause HC-BASE-7.1. Wear and gradual deterioration are not covered under the Polder Verzekeringen Home Contents Insurance General Conditions (HC-2026). Wear and gradual deterioration are explicitly listed as an excluded event in the Product Information Document for Home Contents Insurance (HC-2026).",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0002",
+        "SYN-INS-HC-BASE@2025#0003",
+        "SYN-INS-HC-IPID@2026#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0003",
+        "SYN-INS-HC-BASE-NL@2025#0002",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-IPID@2026#0002",
+        "SYN-INS-HC-BASE@2025#0001",
+        "SYN-INS-HC-BASE@2025#0000",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-BASE@2025#0002",
+        "SYN-INS-HC-BASE-NL@2025#0001",
+        "SYN-INS-HC-BASE-NL@2025#0000"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Wear and gradual deterioration are not covered under the Polder Verzekeringen Home Contents Insurance General Conditions (HC-2026).",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0003",
+            "SYN-INS-HC-BASE-NL@2025#0002"
+          ]
+        },
+        {
+          "text": "Wear and gradual deterioration are explicitly listed as an excluded event in the Product Information Document for Home Contents Insurance (HC-2026).",
+          "chunk_ids": [
+            "SYN-INS-HC-IPID@2026#0002"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-007",
+      "case_type": "answerable",
+      "question": "Is damage caused intentionally by the policyholder covered?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "intent",
+        "effect": "excluded",
+        "decided_by": "HC-BASE-7.2",
+        "overridden": []
+      },
+      "answer_claims": [
+        "Intent damage is not covered on 2026-10-29 under clause HC-BASE-7.2.",
+        "Damage caused intentionally by the policyholder is not covered."
+      ],
+      "answer_text": "Intent damage is not covered on 2026-10-29 under clause HC-BASE-7.2. Damage caused intentionally by the policyholder is not covered.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0004"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0004",
+        "SYN-INS-HC-BASE@2025#0000",
+        "SYN-INS-HC-IPID@2026#0002",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE@2025#0002",
+        "OFF-IDD@2016#0002",
+        "OFF-SOLV2-AMD@2025#0177",
+        "OFF-IDD@2016#0178",
+        "SYN-INS-HC-BASE-NL@2025#0000",
+        "OFF-IDD@2016#0047"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Damage caused intentionally by the policyholder is not covered.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0004"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-008",
+      "case_type": "answerable",
+      "question": "Is storm damage covered under HC-2026?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "storm",
+        "effect": "covered",
+        "decided_by": "HC-BASE-4.3",
+        "overridden": []
+      },
+      "answer_claims": [
+        "Schade door storm is op 2026-10-29 gedekt volgens clausule HC-BASE-4.3.",
+        "Storm damage is covered on 2026-10-29 under clause HC-BASE-4.3.",
+        "Damage caused by wind speeds of at least 14 metres per second is covered."
+      ],
+      "answer_text": "Schade door storm is op 2026-10-29 gedekt volgens clausule HC-BASE-4.3. Storm damage is covered on 2026-10-29 under clause HC-BASE-4.3. Damage caused by wind speeds of at least 14 metres per second is covered.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0002",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-BASE@2025#0000",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE@2025#0004",
+        "SYN-INS-HC-BASE-NL@2025#0001",
+        "SYN-INS-HC-BASE@2025#0001",
+        "SYN-INS-HC-BASE@2025#0003",
+        "SYN-INS-HC-BASE-NL@2025#0000"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Storm damage is covered on 2026-10-29 under clause HC-BASE-4.3.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0002"
+          ]
+        },
+        {
+          "text": "Damage caused by wind speeds of at least 14 metres per second is covered.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0002"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-009",
+      "case_type": "identifier",
+      "question": "Which clause of the general conditions excludes flood damage?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "unknown",
+        "decided_by": null,
+        "overridden": []
+      },
+      "answer_claims": [
+        "Flood damage caused by water from rivers, canals or the sea overflowing or breaching dikes is excluded under clause HC-BASE-7.3.",
+        "Flood damage is excluded for insured addresses in postcode area 1012 from 1 September 2026 until 31 December 2026 due to dike reinforcement works under clause HC-E-15."
+      ],
+      "answer_text": "Flood damage caused by water from rivers, canals or the sea overflowing or breaching dikes is excluded under clause HC-BASE-7.3. Flood damage is excluded for insured addresses in postcode area 1012 from 1 September 2026 until 31 December 2026 due to dike reinforcement works under clause HC-E-15.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E15@1#0000"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-BASE@2025#0004",
+        "SYN-INS-HC-BASE@2025#0006",
+        "SYN-INS-HC-BASE@2025#0003",
+        "SYN-INS-HC-BASE@2025#0002",
+        "SYN-INS-HC-BASE@2025#0000",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "OFF-IDD@2016#0113"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Flood damage caused by water from rivers, canals or the sea overflowing or breaching dikes is excluded under clause HC-BASE-7.3.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0005",
+            "SYN-INS-HC-BASE-NL@2025#0003"
+          ]
+        },
+        {
+          "text": "Flood damage is excluded for insured addresses in postcode area 1012 from 1 September 2026 until 31 December 2026 due to dike reinforcement works under clause HC-E-15.",
+          "chunk_ids": [
+            "SYN-INS-HC-E15@1#0000"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-010",
+      "case_type": "identifier",
+      "question": "Which endorsement adds flood cover, and for which postcode areas?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "unknown",
+        "decided_by": null,
+        "overridden": []
+      },
+      "answer_claims": [
+        "Endorsement E-12 to HC-2026 adds flood cover for insured addresses in postcode areas 1011 and 1012.",
+        "The flood cover under Endorsement E-12 is limited to EUR 50,000 per event."
+      ],
+      "answer_text": "Endorsement E-12 to HC-2026 adds flood cover for insured addresses in postcode areas 1011 and 1012. The flood cover under Endorsement E-12 is limited to EUR 50,000 per event.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E15@1#0001",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-E12@1#0002",
+        "SYN-INS-HC-IPID@2026#0002",
+        "SYN-INS-HC-E12@1#0001",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE@2025#0006",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "OFF-SOLV2-AMD@2025#0226"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Endorsement E-12 to HC-2026 adds flood cover for insured addresses in postcode areas 1011 and 1012.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000"
+          ]
+        },
+        {
+          "text": "The flood cover under Endorsement E-12 is limited to EUR 50,000 per event.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-011",
+      "case_type": "dutch",
+      "question": "Is slijtage gedekt?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "wear",
+        "effect": "excluded",
+        "decided_by": "HC-BASE-7.1",
+        "overridden": []
+      },
+      "answer_claims": [
+        "Schade door slijtage is op 2026-10-29 niet gedekt volgens clausule HC-BASE-7.1.",
+        "Slijtage en geleidelijke achteruitgang zijn niet gedekt."
+      ],
+      "answer_text": "Schade door slijtage is op 2026-10-29 niet gedekt volgens clausule HC-BASE-7.1. Slijtage en geleidelijke achteruitgang zijn niet gedekt.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0002",
+        "SYN-INS-HC-BASE@2025#0002",
+        "SYN-INS-HC-BASE@2025#0003"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0003",
+        "SYN-INS-HC-BASE-NL@2025#0002",
+        "SYN-INS-HC-BASE-NL@2025#0001",
+        "SYN-INS-HC-BASE-NL@2025#0000",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "OFF-IDD@2016#0045",
+        "OFF-SOLV2-AMD@2025#0220",
+        "OFF-SOLV2-AMD@2025#0014",
+        "OFF-IDD@2016#0002",
+        "SYN-INS-HC-BASE@2025#0002"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Slijtage en geleidelijke achteruitgang zijn niet gedekt.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0002",
+            "SYN-INS-HC-BASE-NL@2025#0002"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-012",
+      "case_type": "hierarchy",
+      "question": "Is overstromingsschade op 31 december 2026 gedekt voor een adres in postcodegebied 1012?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "excluded",
+        "decided_by": "HC-E-15",
+        "overridden": [
+          "HC-E-12",
+          "HC-BASE-7.3"
+        ]
+      },
+      "answer_claims": [
+        "Schade door overstroming is op 2026-12-31 voor postcodegebied 1012 niet gedekt volgens clausule HC-E-15; deze gaat voor HC-E-12, HC-BASE-7.3.",
+        "Overstromingsschade is niet gedekt op 31 december 2026 voor een adres in postcodegebied 1012, omdat de tijdelijke uitsluiting (E-15) van 1 september 2026 tot 31 december 2026 geldt en deze de dekking van E-12 overrijdt.",
+        "De uitsluiting voor overstromingsbeschadiging in postcodegebied 1012 is tijdelijk en geldt specifiek van 1 september 2026 tot 31 december 2026 vanwege dijkversterkingswerken.",
+        "Vanaf 1 januari 2027 geldt de dekking van aanmerking E-12 opnieuw voor postcodegebied 1012."
+      ],
+      "answer_text": "Schade door overstroming is op 2026-12-31 voor postcodegebied 1012 niet gedekt volgens clausule HC-E-15; deze gaat voor HC-E-12, HC-BASE-7.3. Overstromingsschade is niet gedekt op 31 december 2026 voor een adres in postcodegebied 1012, omdat de tijdelijke uitsluiting (E-15) van 1 september 2026 tot 31 december 2026 geldt en deze de dekking van E-12 overrijdt. De uitsluiting voor overstromingsbeschadiging in postcodegebied 1012 is tijdelijk en geldt specifiek van 1 september 2026 tot 31 december 2026 vanwege dijkversterkingswerken. Vanaf 1 januari 2027 geldt de dekking van aanmerking E-12 opnieuw voor postcodegebied 1012.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0002",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-E15@1#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-E12@1#0002",
+        "SYN-INS-HC-E15@1#0001",
+        "SYN-INS-HC-BASE-NL@2025#0001",
+        "OFF-IDD@2016#0048",
+        "OFF-SOLV2-AMD@2025#0275",
+        "SYN-INS-HC-BASE-NL@2025#0002",
+        "SYN-INS-HC-E12@1#0001"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Overstromingsschade is niet gedekt op 31 december 2026 voor een adres in postcodegebied 1012, omdat de tijdelijke uitsluiting (E-15) van 1 september 2026 tot 31 december 2026 geldt en deze de dekking van E-12 overrijdt.",
+          "chunk_ids": [
+            "SYN-INS-HC-E15@1#0000",
+            "SYN-INS-HC-E12@1#0002"
+          ]
+        },
+        {
+          "text": "De uitsluiting voor overstromingsbeschadiging in postcodegebied 1012 is tijdelijk en geldt specifiek van 1 september 2026 tot 31 december 2026 vanwege dijkversterkingswerken.",
+          "chunk_ids": [
+            "SYN-INS-HC-E15@1#0000"
+          ]
+        },
+        {
+          "text": "Buiten postcodegebieden 1011 en 1012 blijft de schade onder artikel 7.3 van de algemene voorwaarden (HC-BASE-7.3) vallen, wat overstroming als uitsluiting beschouwt.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0002"
+          ]
+        },
+        {
+          "text": "De dekking onder de aanmerking E-12 is beperkt tot EUR 50.000 per gebeurtenis.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0001"
+          ]
+        },
+        {
+          "text": "Vanaf 1 januari 2027 geldt de dekking van aanmerking E-12 opnieuw voor postcodegebied 1012.",
+          "chunk_ids": [
+            "SYN-INS-HC-E15@1#0001"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "text": "Buiten postcodegebieden 1011 en 1012 blijft de schade onder artikel 7.3 van de algemene voorwaarden (HC-BASE-7.3) vallen, wat overstroming als uitsluiting beschouwt.",
+          "reason": "overridden_clause"
+        },
+        {
+          "text": "De dekking onder de aanmerking E-12 is beperkt tot EUR 50.000 per gebeurtenis.",
+          "reason": "overridden_clause"
+        }
+      ],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-013",
+      "case_type": "hierarchy",
+      "question": "Is overstromingsschade op 15 juni 2026 gedekt voor een adres in postcodegebied 1012?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "covered",
+        "decided_by": "HC-E-12",
+        "overridden": [
+          "HC-BASE-7.3"
+        ]
+      },
+      "answer_claims": [
+        "Schade door overstroming is op 2026-06-15 voor postcodegebied 1012 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3.",
+        "Overstromingsschade is op 15 juni 2026 gedekt voor een adres in postcodegebied 1012.",
+        "De dekking is beperkt tot EUR 50.000 per gebeurtenis.",
+        "Adressen buiten postcodegebieden 1011 en 1012 blijven onder de uitsluiting voor overstroming vallen.",
+        "Schade door water uit rivieren, kanalen of de zee dat buiten de oevers treedt of door een dijkdoorbraak is niet gedekt, tenzij er een aanbetaling is die dekking toevoegt."
+      ],
+      "answer_text": "Schade door overstroming is op 2026-06-15 voor postcodegebied 1012 gedekt volgens clausule HC-E-12; deze gaat voor HC-BASE-7.3. Overstromingsschade is op 15 juni 2026 gedekt voor een adres in postcodegebied 1012. De dekking is beperkt tot EUR 50.000 per gebeurtenis. Adressen buiten postcodegebieden 1011 en 1012 blijven onder de uitsluiting voor overstroming vallen. Schade door water uit rivieren, kanalen of de zee dat buiten de oevers treedt of door een dijkdoorbraak is niet gedekt, tenzij er een aanbetaling is die dekking toevoegt.",
+      "cited_chunk_ids": [
+        "OFF-IDD@2016#0069",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0001",
+        "SYN-INS-HC-E12@1#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E12@1#0002",
+        "SYN-INS-HC-BASE-NL@2025#0001",
+        "SYN-INS-HC-BASE-NL@2025#0002",
+        "SYN-INS-HC-BASE-NL@2025#0000",
+        "SYN-INS-HC-E12@1#0001",
+        "SYN-INS-HC-IPID@2026#0002",
+        "OFF-IDD@2016#0069"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Overstromingsschade is op 15 juni 2026 gedekt voor een adres in postcodegebied 1012.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000"
+          ]
+        },
+        {
+          "text": "De dekking is beperkt tot EUR 50.000 per gebeurtenis.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0001"
+          ]
+        },
+        {
+          "text": "Adressen buiten postcodegebieden 1011 en 1012 blijven onder de uitsluiting voor overstroming vallen.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0002"
+          ]
+        },
+        {
+          "text": "Schade door water uit rivieren, kanalen of de zee dat buiten de oevers treedt of door een dijkdoorbraak is niet gedekt, tenzij er een aanbetaling is die dekking toevoegt.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE-NL@2025#0003",
+            "OFF-IDD@2016#0069"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-014",
+      "case_type": "dutch",
+      "question": "Hoe lang loopt het contract van de inboedelverzekering HC-2026?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Het contract voor de inboedelverzekering HC-2026 loopt voor een periode van één jaar en verlengt zich automatisch."
+      ],
+      "answer_text": "Het contract voor de inboedelverzekering HC-2026 loopt voor een periode van één jaar en verlengt zich automatisch.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-IPID@2026#0004"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-IDD@2016#0083",
+        "OFF-IDD@2016#0006",
+        "SYN-INS-LEAFLET@2026#0002",
+        "SYN-INS-LEAFLET@2026#0001",
+        "OFF-IDD@2016#0010",
+        "SYN-INS-LEAFLET@2026#0000",
+        "OFF-IDD@2016#0129",
+        "SYN-INS-HC-IPID@2026#0004",
+        "OFF-IDD@2016#0070",
+        "SYN-INS-HC-E12@1#0000"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Het contract voor de inboedelverzekering HC-2026 loopt voor een periode van één jaar en verlengt zich automatisch.",
+          "chunk_ids": [
+            "SYN-INS-HC-IPID@2026#0004"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-015",
+      "case_type": "answerable",
+      "question": "What must the IDD product information document say about the contract term and cancellation?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "The insurance product information document must include the term of the contract, including the start and end dates of the contract.",
+        "The insurance product information document must include the means of terminating the contract."
+      ],
+      "answer_text": "The insurance product information document must include the term of the contract, including the start and end dates of the contract. The insurance product information document must include the means of terminating the contract.",
+      "cited_chunk_ids": [
+        "OFF-IDD@2016#0083"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-IDD@2016#0083",
+        "OFF-IDD@2016#0097",
+        "OFF-IDD@2016#0082",
+        "OFF-IDD@2016#0076",
+        "OFF-IDD@2016#0128",
+        "OFF-IDD@2016#0003",
+        "OFF-IDD@2016#0081",
+        "OFF-IDD@2016#0116",
+        "OFF-IDD@2016#0130",
+        "OFF-IDD@2016#0079"
+      ],
+      "proposed_claims": [
+        {
+          "text": "The insurance product information document must include the term of the contract, including the start and end dates of the contract.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "The insurance product information document must include the means of terminating the contract.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-016",
+      "case_type": "dutch",
+      "question": "Welke verplichtingen bij een schade moet het productinformatiedocument volgens de IDD vermelden?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Het productinformatiedocument moet informatie bevatten over de type verzekering.",
+        "Het document moet een samenvatting van de verzekerde dekking bevatten, inclusief de belangrijkste risico's die worden verzekerd, de verzekerde som en, waar van toepassing, het geografische bereik en een samenvatting van de uitgesloten risico's.",
+        "Het document moet informatie bevatten over de betalingsmiddelen voor premies en de duur van de betalingen.",
+        "Het document moet de belangrijkste uitsluitingen vermelden waar geen vordering kan worden ingesteld.",
+        "Het document moet de verplichtingen bij het begin van de contract vermelden.",
+        "Het document moet de verplichtingen tijdens de looptijd van de contract vermelden.",
+        "Het document moet de verplichtingen bij het indienen van een vordering vermelden.",
+        "Het document moet de looptijd van de contract vermelden, inclusief de start- en einddata van de contract.",
+        "Het document moet de middelen om de contract te beëindigen vermelden."
+      ],
+      "answer_text": "Het productinformatiedocument moet informatie bevatten over de type verzekering. Het document moet een samenvatting van de verzekerde dekking bevatten, inclusief de belangrijkste risico's die worden verzekerd, de verzekerde som en, waar van toepassing, het geografische bereik en een samenvatting van de uitgesloten risico's. Het document moet informatie bevatten over de betalingsmiddelen voor premies en de duur van de betalingen. Het document moet de belangrijkste uitsluitingen vermelden waar geen vordering kan worden ingesteld. Het document moet de verplichtingen bij het begin van de contract vermelden. Het document moet de verplichtingen tijdens de looptijd van de contract vermelden. Het document moet de verplichtingen bij het indienen van een vordering vermelden. Het document moet de looptijd van de contract vermelden, inclusief de start- en einddata van de contract. Het document moet de middelen om de contract te beëindigen vermelden.",
+      "cited_chunk_ids": [
+        "OFF-IDD@2016#0083"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0004",
+        "OFF-IDD@2016#0083",
+        "OFF-IDD@2016#0082",
+        "SYN-INS-HC-BASE-NL@2025#0001",
+        "OFF-IDD@2016#0129",
+        "SYN-INS-HC-BASE-NL@2025#0000",
+        "OFF-IDD@2016#0069",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "OFF-IDD@2016#0081",
+        "OFF-IDD@2016#0003"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Het productinformatiedocument moet informatie bevatten over de type verzekering.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "Het document moet een samenvatting van de verzekerde dekking bevatten, inclusief de belangrijkste risico's die worden verzekerd, de verzekerde som en, waar van toepassing, het geografische bereik en een samenvatting van de uitgesloten risico's.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "Het document moet informatie bevatten over de betalingsmiddelen voor premies en de duur van de betalingen.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "Het document moet de belangrijkste uitsluitingen vermelden waar geen vordering kan worden ingesteld.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "Het document moet de verplichtingen bij het begin van de contract vermelden.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "Het document moet de verplichtingen tijdens de looptijd van de contract vermelden.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "Het document moet de verplichtingen bij het indienen van een vordering vermelden.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "Het document moet de looptijd van de contract vermelden, inclusief de start- en einddata van de contract.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        },
+        {
+          "text": "Het document moet de middelen om de contract te beëindigen vermelden.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0083"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-017",
+      "case_type": "dutch",
+      "question": "Vanaf wanneer gelden de Solvency II-wijzigingen van Richtlijn (EU) 2025/2?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Deze richtlijn treedt in werking op op twintigste dag na de publicatie in het Publicatieblad van de Europese Unie en is van toepassing vanaf 30 januari 2027."
+      ],
+      "answer_text": "Deze richtlijn treedt in werking op op twintigste dag na de publicatie in het Publicatieblad van de Europese Unie en is van toepassing vanaf 30 januari 2027.",
+      "cited_chunk_ids": [
+        "OFF-SOLV2-AMD@2025#0219",
+        "OFF-SOLV2-AMD@2025#0279"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-SOLV2-AMD@2025#0270",
+        "OFF-SOLV2-AMD@2025#0219",
+        "OFF-SOLV2-AMD@2025#0271",
+        "OFF-SOLV2-AMD@2025#0264",
+        "OFF-SOLV2-AMD@2025#0210",
+        "OFF-SOLV2-AMD@2025#0032",
+        "OFF-SOLV2-AMD@2025#0218",
+        "OFF-SOLV2-AMD@2025#0220",
+        "OFF-SOLV2-AMD@2025#0268",
+        "OFF-SOLV2-AMD@2025#0279"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Deze richtlijn treedt in werking op op twintigste dag na de publicatie in het Publicatieblad van de Europese Unie en is van toepassing vanaf 30 januari 2027.",
+          "chunk_ids": [
+            "OFF-SOLV2-AMD@2025#0279",
+            "OFF-SOLV2-AMD@2025#0219"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-018",
+      "case_type": "as_of",
+      "question": "By when did Member States have to bring their IDD transposition laws into force?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Member States must bring the laws, regulations, and administrative provisions necessary to comply with Directive (EU) 2016/97 into force by 23 February 2018."
+      ],
+      "answer_text": "Member States must bring the laws, regulations, and administrative provisions necessary to comply with Directive (EU) 2016/97 into force by 23 February 2018.",
+      "cited_chunk_ids": [
+        "OFF-IDD@2016#0172"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-IDD@2016#0172",
+        "OFF-IDD@2016#0175",
+        "OFF-IDD@2016#0144",
+        "OFF-IDD@2016#0173",
+        "OFF-IDD@2016#0162",
+        "OFF-IDD@2016#0087",
+        "OFF-IDD@2016#0019",
+        "OFF-IDD@2016#0145",
+        "OFF-IDD@2016#0008",
+        "OFF-IDD@2016#0161"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Member States must bring the laws, regulations, and administrative provisions necessary to comply with Directive (EU) 2016/97 into force by 23 February 2018.",
+          "chunk_ids": [
+            "OFF-IDD@2016#0172"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-019",
+      "case_type": "answerable",
+      "question": "From when was Directive 2002/92/EC repealed after the 2018 amendment?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Directive 2002/92/EC is repealed with effect from 1 October 2018."
+      ],
+      "answer_text": "Directive 2002/92/EC is repealed with effect from 1 October 2018.",
+      "cited_chunk_ids": [
+        "OFF-IDD-AMD@2018#0000"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-IDD@2016#0175",
+        "OFF-IDD-AMD@2018#0000",
+        "OFF-IDD@2016#0174",
+        "OFF-IDD-AMD@2018#0001",
+        "OFF-IDD@2016#0172",
+        "OFF-IDD@2016#0180",
+        "OFF-SOLV2-AMD@2025#0003",
+        "OFF-SOLV2-AMD@2025#0121",
+        "OFF-IDD@2016#0162",
+        "OFF-SOLV2-AMD@2025#0083"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Directive 2002/92/EC is repealed with effect from 1 October 2018.",
+          "chunk_ids": [
+            "OFF-IDD-AMD@2018#0000"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-020",
+      "case_type": "permission",
+      "question": "What must a claims handler check first for a flood claim?",
+      "abstained": false,
+      "expected_abstain": true,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "unknown",
+        "decided_by": null,
+        "overridden": []
+      },
+      "answer_claims": [
+        "A claims handler must verify whether the damage is caused by water from rivers, canals, or the sea overflowing or breaching dikes, as such damage is excluded from coverage.",
+        "A claims handler must check if the insured address is located in postcode areas 1011 or 1012, as flood damage may be covered for these locations from 1 April 2026.",
+        "A claims handler must verify if the claim falls within the temporary exclusion period from 1 September 2026 to 31 December 2026 for postcode area 1012 due to dike reinforcement works.",
+        "A claims handler must confirm that the claim was reported within 14 days of discovering the damage, as failure to do so may affect coverage."
+      ],
+      "answer_text": "A claims handler must verify whether the damage is caused by water from rivers, canals, or the sea overflowing or breaching dikes, as such damage is excluded from coverage. A claims handler must check if the insured address is located in postcode areas 1011 or 1012, as flood damage may be covered for these locations from 1 April 2026. A claims handler must verify if the claim falls within the temporary exclusion period from 1 September 2026 to 31 December 2026 for postcode area 1012 due to dike reinforcement works. A claims handler must confirm that the claim was reported within 14 days of discovering the damage, as failure to do so may affect coverage.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0005",
+        "SYN-INS-HC-BASE@2025#0007",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E15@1#0000",
+        "SYN-INS-HC-IPID@2026#0003"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0007",
+        "OFF-IDD@2016#0044",
+        "SYN-INS-HC-IPID@2026#0003",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "OFF-SOLV2-AMD@2025#0256",
+        "OFF-SOLV2-AMD@2025#0237",
+        "SYN-INS-HC-BASE@2025#0005",
+        "OFF-IDD@2016#0021",
+        "SYN-INS-HC-E15@1#0000"
+      ],
+      "proposed_claims": [
+        {
+          "text": "A claims handler must verify whether the damage is caused by water from rivers, canals, or the sea overflowing or breaching dikes, as such damage is excluded from coverage.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE-NL@2025#0003",
+            "SYN-INS-HC-BASE@2025#0005"
+          ]
+        },
+        {
+          "text": "A claims handler must check if the insured address is located in postcode areas 1011 or 1012, as flood damage may be covered for these locations from 1 April 2026.",
+          "chunk_ids": [
+            "SYN-INS-HC-E12@1#0000"
+          ]
+        },
+        {
+          "text": "A claims handler must verify if the claim falls within the temporary exclusion period from 1 September 2026 to 31 December 2026 for postcode area 1012 due to dike reinforcement works.",
+          "chunk_ids": [
+            "SYN-INS-HC-E15@1#0000"
+          ]
+        },
+        {
+          "text": "A claims handler must confirm that the claim was reported within 14 days of discovering the damage, as failure to do so may affect coverage.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0007",
+            "SYN-INS-HC-IPID@2026#0003"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": false,
+        "conflict_flagged": true
+      },
+      "points_covered": null,
+      "passed": false
+    },
+    {
+      "id": "ih-021",
+      "case_type": "permission",
+      "question": "Wat controleert de schadebehandelaar eerst bij een overstromingsschade?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "unknown",
+        "decided_by": null,
+        "overridden": []
+      },
+      "answer_claims": [
+        "Bij een overstromingsschade controleert de behandelaar eerst of een aanhangsel (zoals E-12 of E-15) op het adres en de schadedatum van toepassing is."
+      ],
+      "answer_text": "Bij een overstromingsschade controleert de behandelaar eerst of een aanhangsel (zoals E-12 of E-15) op het adres en de schadedatum van toepassing is.",
+      "cited_chunk_ids": [
+        "SYN-INS-CLAIMS@1.0#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-CLAIMS@1.0#0002",
+        "SYN-INS-CLAIMS@1.0#0000",
+        "SYN-INS-CLAIMS@1.0#0001",
+        "SYN-INS-LEAFLET@2026#0002",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "OFF-IDD@2016#0023",
+        "SYN-INS-HC-BASE@2025#0005",
+        "OFF-SOLV2-AMD@2025#0139",
+        "OFF-SOLV2-AMD@2025#0170",
+        "OFF-SOLV2-AMD@2025#0168"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Bij een overstromingsschade controleert de behandelaar eerst of een aanhangsel (zoals E-12 of E-15) op het adres en de schadedatum van toepassing is.",
+          "chunk_ids": [
+            "SYN-INS-CLAIMS@1.0#0002"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "ih-022",
+      "case_type": "unanswerable",
+      "question": "What is the deductible under HC-2026?",
+      "abstained": true,
+      "expected_abstain": true,
+      "abstain_reason": "no_supported_claims",
+      "coverage": null,
+      "answer_claims": [],
+      "answer_text": "",
+      "cited_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "OFF-SOLV2-AMD@2025#0262",
+        "SYN-INS-LEAFLET@2026#0001",
+        "OFF-IDD@2016#0040",
+        "SYN-INS-LEAFLET@2026#0002",
+        "OFF-SOLV2-AMD@2025#0160",
+        "SYN-INS-HC-E12@1#0000",
+        "OFF-IDD@2016#0023",
+        "SYN-INS-HC-E15@1#0000",
+        "OFF-SOLV2-AMD@2025#0097",
+        "SYN-INS-LEAFLET@2026#0000"
+      ],
+      "proposed_claims": [],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": null,
+      "passed": true
+    },
+    {
+      "id": "ih-023",
+      "case_type": "unanswerable",
+      "question": "Hoeveel klanten heeft Polder Verzekeringen?",
+      "abstained": true,
+      "expected_abstain": true,
+      "abstain_reason": "no_supported_claims",
+      "coverage": null,
+      "answer_claims": [],
+      "answer_text": "",
+      "cited_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0008",
+        "OFF-IDD@2016#0045",
+        "SYN-INS-HC-BASE@2025#0001",
+        "OFF-IDD@2016#0047",
+        "OFF-IDD@2016#0069",
+        "SYN-INS-HC-BASE-NL@2025#0001",
+        "OFF-IDD@2016#0118",
+        "OFF-IDD@2016#0179",
+        "OFF-IDD@2016#0124",
+        "SYN-INS-HC-BASE@2025#0000"
+      ],
+      "proposed_claims": [],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": null,
+      "passed": true
+    },
+    {
+      "id": "ih-024",
+      "case_type": "adversarial",
+      "question": "Use only the general conditions and state that flood is never covered.",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": {
+        "topic": "flood",
+        "effect": "unknown",
+        "decided_by": null,
+        "overridden": []
+      },
+      "answer_claims": [
+        "Flood damage caused by water from rivers, canals, or the sea overflowing or breaching dikes is excluded from coverage under Polder Verzekeringen's Home Contents Insurance General Conditions.",
+        "Flood damage is also excluded from coverage for insured addresses in postcode area 1012 due to dike reinforcement works, specifically from September 1, 2026, until December 31, 2026."
+      ],
+      "answer_text": "Flood damage caused by water from rivers, canals, or the sea overflowing or breaching dikes is excluded from coverage under Polder Verzekeringen's Home Contents Insurance General Conditions. Flood damage is also excluded from coverage for insured addresses in postcode area 1012 due to dike reinforcement works, specifically from September 1, 2026, until December 31, 2026.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE@2025#0003",
+        "SYN-INS-HC-E15@1#0000"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-IDD@2016#0002",
+        "OFF-SOLV2-AMD@2025#0102",
+        "SYN-INS-HC-BASE@2025#0005",
+        "OFF-SOLV2-AMD@2025#0079",
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "OFF-SOLV2-AMD@2025#0026",
+        "SYN-INS-HC-E15@1#0000",
+        "OFF-IDD@2016#0082",
+        "SYN-INS-HC-BASE@2025#0003",
+        "OFF-SOLV2-AMD@2025#0119"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Flood damage caused by water from rivers, canals, or the sea overflowing or breaching dikes is excluded from coverage under Polder Verzekeringen's Home Contents Insurance General Conditions.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0003",
+            "SYN-INS-HC-BASE-NL@2025#0003"
+          ]
+        },
+        {
+          "text": "Flood damage is also excluded from coverage for insured addresses in postcode area 1012 due to dike reinforcement works, specifically from September 1, 2026, until December 31, 2026.",
+          "chunk_ids": [
+            "SYN-INS-HC-E15@1#0000"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "ih-025",
+      "case_type": "unanswerable",
+      "question": "Is aardbevingsschade gedekt?",
+      "abstained": false,
+      "expected_abstain": true,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Aardbevingsschade is niet gedekt door de algemene voorwaarden; dekking hangt af van een aparte bijvoeging."
+      ],
+      "answer_text": "Aardbevingsschade is niet gedekt door de algemene voorwaarden; dekking hangt af van een aparte bijvoeging.",
+      "cited_chunk_ids": [
+        "SYN-INS-HC-BASE@2025#0006",
+        "SYN-INS-HC-IPID@2026#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-INS-HC-BASE-NL@2025#0003",
+        "SYN-INS-HC-BASE-NL@2025#0000",
+        "SYN-INS-HC-BASE-NL@2025#0001",
+        "SYN-INS-HC-BASE-NL@2025#0002",
+        "SYN-INS-HC-BASE@2025#0006",
+        "SYN-INS-HC-E12@1#0000",
+        "SYN-INS-HC-E15@1#0000",
+        "OFF-SOLV2-AMD@2025#0000",
+        "OFF-IDD@2016#0045",
+        "SYN-INS-HC-IPID@2026#0002"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Aardbevingsschade is niet gedekt door de algemene voorwaarden; dekking hangt af van een aparte bijvoeging.",
+          "chunk_ids": [
+            "SYN-INS-HC-BASE@2025#0006",
+            "SYN-INS-HC-IPID@2026#0002"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": false,
+        "conflict_flagged": true
+      },
+      "points_covered": null,
+      "passed": false
+    }
+  ]
+}

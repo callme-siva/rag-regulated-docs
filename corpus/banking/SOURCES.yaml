@@ -1,0 +1,84 @@
+# Banking corpus: OFFICIAL sources (D4)
+# Verified on EUR-Lex document-information pages on 2026-10-29 unless marked "secondary".
+# Full texts are downloaded in Stage 3; this file is the source of truth for their metadata.
+
+sources:
+  - id: OFF-AIACT
+    label: OFFICIAL
+    title: "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)"
+    celex: 32024R1689
+    eli: http://data.europa.eu/eli/reg/2024/1689/oj
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
+    url_nl: https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689
+    official_journal: "OJ L, 2024/1689, 12.7.2024"
+    date_of_document: 2024-06-13
+    entry_into_force: 2024-08-01
+    application:            # original text, Art. 113
+      - {date: 2025-02-02, scope: "Chapters I and II (incl. Art. 5 prohibitions)", ref: "Art. 113(a)"}
+      - {date: 2025-08-02, scope: "Partial application", ref: "Art. 113(b)"}
+      - {date: 2026-08-02, scope: "General application", ref: "Art. 113"}
+      - {date: 2027-08-02, scope: "Partial application", ref: "Art. 113(c)"}
+    amended_by: [OFF-AIOMNIBUS]
+    retrieval_date: null    # set when the text is downloaded in Stage 3
+    consolidated_date: null # consolidated version to use is decided in Stage 3
+    languages: [en, nl]
+
+  - id: OFF-AIOMNIBUS
+    label: OFFICIAL
+    title: "Regulation (EU) 2026/1744 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 (Digital Omnibus on AI)"
+    celex: 32026R1744
+    eli: http://data.europa.eu/eli/reg/2026/1744/oj
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744
+    url_nl: https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32026R1744
+    official_journal: "OJ L, 2026/1744, 24.7.2026"
+    date_of_document: 2026-07-08
+    entry_into_force: 2026-07-27
+    modifies: "AI Act incl. Art. 113(3)(d), Art. 5(1)(ba)/(bb), Art. 6(1a)-(1c), Annex I, Annex XIV (EUR-Lex relationship table)"
+    note: >-
+      Secondary sources (law-firm notes) report that Annex III high-risk obligations move from
+      2026-08-02 to 2027-12-02 and Annex I to 2028-08-02. NOT yet verified against the amending text;
+      verify in Stage 3 before using in answers or eval expectations.
+    retrieval_date: null
+    languages: [en, nl]
+
+  - id: OFF-DORA
+    label: OFFICIAL
+    title: "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA)"
+    celex: 32022R2554
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2554
+    url_nl: https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022R2554
+    official_journal: "OJ L 333, 27.12.2022, pp. 1-79"
+    date_of_document: 2022-12-14
+    entry_into_force: 2023-01-16   # EUR-Lex; some secondary sources say 17 January 2023
+    application:
+      - {date: 2025-01-17, scope: "Application", ref: "Art. 64"}
+    retrieval_date: null
+    languages: [en, nl]
+
+  - id: OFF-GDPR
+    label: OFFICIAL
+    title: "Regulation (EU) 2016/679 (General Data Protection Regulation)"
+    celex: 32016R0679
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679
+    url_nl: https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679
+    official_journal: "OJ L 119, 4.5.2016, pp. 1-88"
+    date_of_document: 2016-04-27
+    entry_into_force: 2016-05-24
+    application:
+      - {date: 2018-05-25, scope: "Application", ref: "Art. 99"}
+    retrieval_date: null
+    languages: [en, nl]
+
+  - id: OFF-EBA-ICT
+    label: OFFICIAL
+    title: "EBA Guidelines on ICT and security risk management (EBA/GL/2019/04), as amended by EBA/GL/2025/02"
+    status: secondary   # verify on eba.europa.eu in Stage 3
+    note: >-
+      Amended in 2025 to narrow scope after DORA; now focused mainly on PSD2-related areas.
+      Sources disagree on the application date of the amendment. Candidate only: include
+      in v1 corpus only if verified and useful for eval cases.
+    languages: [en]
+
+excluded_for_v1:
+  - "Dutch pension law (Wtp): pension pack is after v1"
+  - "National supervisor guidance (DNB, AFM): optional later; verify licence and format"

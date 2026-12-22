@@ -1,0 +1,965 @@
+{
+  "date": "2026-10-29",
+  "label": "smoke run on 16 seed questions; not a baseline",
+  "eval_dataset": "evals/datasets/dev/banking_seed_v0.jsonl",
+  "n_queries": 16,
+  "chunk_strategy": "structured",
+  "embedding_model": "bge-m3",
+  "results_by_mode": {
+    "keyword_only": {
+      "recall@5": 0.5625,
+      "recall@10": 0.5625,
+      "mrr": 0.5833333333333334,
+      "ndcg@10": 0.5453933990956823,
+      "version_safety": 1.0,
+      "version_recall": 0.6666666666666666
+    },
+    "vector_only": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9270833333333334,
+      "ndcg@10": 0.9456831095982161,
+      "version_safety": 1.0,
+      "version_recall": 1.0
+    },
+    "hybrid_rrf": {
+      "recall@5": 0.90625,
+      "recall@10": 0.90625,
+      "mrr": 0.7333333333333333,
+      "ndcg@10": 0.7586921764050603,
+      "version_safety": 1.0,
+      "version_recall": 0.6666666666666666
+    },
+    "no_as_of": {
+      "recall@5": 0.9375,
+      "recall@10": 0.9375,
+      "mrr": 0.7052083333333333,
+      "ndcg@10": 0.7625425708828635,
+      "version_safety": 0.3333333333333333,
+      "version_recall": 0.6666666666666666
+    }
+  },
+  "memory_measurement": {
+    "command": "vm_stat",
+    "free_mb": 81.1,
+    "inactive_mb": 2704.1,
+    "available_mb": 2785.2,
+    "summary": "Dev laptop: Apple M4 16GB. Measured via `vm_stat`: available RAM 2785.2 MB (free: 81.1 MB, inactive/cached: 2704.1 MB) next to Colima and Ollama."
+  },
+  "reranker": {
+    "status": "not run: deferred; PyTorch dependency weight",
+    "measured_numbers": "Dev laptop: Apple M4 16GB. Measured via `vm_stat`: available RAM 2785.2 MB (free: 81.1 MB, inactive/cached: 2704.1 MB) next to Colima and Ollama."
+  },
+  "findings": [
+    "1. **Keyword search (OR tsquery)** matches natural language queries and exact identifiers (e.g. GDPR, DORA, article numbers).",
+    "2. **Mode Comparison (R8)**: Vector Only achieves highest reciprocal rank (0.9271) among configured modes. On this smoke run, hybrid is worse than vector-only; see R9.",
+    "3. **As-of filtering impact on version correctness (R10)**: Version safety is 100.0% under as-of filtering, but drops to 33.3% without as-of filtering because future acts and superseded policy versions displace the version in force.",
+    "4. **Structured vs Recursive Chunking**: not run. Structured chunking was selected upfront (ADR-0004) to preserve article boundaries and statutory citations; recursive comparison not run."
+  ],
+  "details": {
+    "keyword_only": [
+      {
+        "id": "bk-001",
+        "question": "From what date does DORA apply?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS",
+          "OFF-DORA"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "bk-002",
+        "question": "Vanaf welke datum is de DORA-verordening van toepassing?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "MAP-DORA-002",
+          "SYN-POL-OUT",
+          "SYN-POL-RISK",
+          "SYN-PROC-INC",
+          "MAP-DORA-001"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "bk-003",
+        "question": "Within what time must a controller notify a personal data breach to the supervisory authority under the GDPR?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-004",
+        "question": "Binnen welke termijn moet een inbreuk in verband met persoonsgegevens aan de toezichthoudende autoriteit worden gemeld?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "SYN-PROC-INC",
+          "SYN-POL-DATA",
+          "SYN-POL-INJ2",
+          "SYN-PROC-CHG"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "bk-005",
+        "question": "Which DORA article sets out the key contractual provisions for the use of ICT services provided by ICT third-party service providers?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "OFF-DORA"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-006",
+        "question": "What right does Article 17 of the GDPR give to data subjects?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-007",
+        "question": "From what date do the AI Act prohibitions on certain AI practices apply?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIOMNIBUS",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-008",
+        "question": "From what date do the AI Act obligations for high-risk AI systems listed in Annex III apply?",
+        "expected": [
+          "OFF-AIACT"
+        ],
+        "retrieved": [
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-009",
+        "question": "From what date do the AI Act obligations for high-risk AI systems listed in Annex III apply?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-010",
+        "question": "Vanaf wanneer gelden de verplichtingen van de AI-verordening voor AI-systemen met een hoog risico uit bijlage III?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-015",
+        "question": "Who must approve outsourcing of a critical ICT service?",
+        "expected": [
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "bk-016",
+        "question": "Who had to approve outsourcing of a critical ICT service?",
+        "expected": [
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "bk-017",
+        "question": "Did our outsourcing policy require an exit strategy for ICT services supporting critical functions?",
+        "expected": [
+          "OFF-DORA",
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA"
+        ],
+        "recall@5": 0.5,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-018",
+        "question": "Is our internal deadline for notifying a personal data breach to the supervisory authority in conflict with the GDPR?",
+        "expected": [
+          "SYN-POL-PRIV",
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIOMNIBUS",
+          "OFF-AIACT"
+        ],
+        "recall@5": 0.5,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-019",
+        "question": "Which internal control implements GDPR Article 33?",
+        "expected": [
+          "MAP-PRIV-001",
+          "SYN-CTRL-PRIV"
+        ],
+        "retrieved": [
+          "OFF-AIOMNIBUS",
+          "OFF-GDPR",
+          "OFF-DORA",
+          "OFF-AIACT"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "bk-020",
+        "question": "Aan wie moet een ernstig ICT-incident worden gemeld en binnen welke termijn?",
+        "expected": [
+          "SYN-PROC-INC"
+        ],
+        "retrieved": [
+          "OFF-DORA"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0
+      }
+    ],
+    "vector_only": [
+      {
+        "id": "bk-001",
+        "question": "From what date does DORA apply?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "SYN-POL-OUT",
+          "MAP-DORA-001",
+          "OFF-DORA",
+          "OFF-GDPR",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "bk-002",
+        "question": "Vanaf welke datum is de DORA-verordening van toepassing?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "SYN-POL-OUT",
+          "OFF-GDPR",
+          "OFF-AIOMNIBUS",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-003",
+        "question": "Within what time must a controller notify a personal data breach to the supervisory authority under the GDPR?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "SYN-POL-PRIV",
+          "SYN-CTRL-PRIV",
+          "MAP-PRIV-001"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-004",
+        "question": "Binnen welke termijn moet een inbreuk in verband met persoonsgegevens aan de toezichthoudende autoriteit worden gemeld?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "SYN-POL-PRIV",
+          "OFF-AIOMNIBUS",
+          "SYN-CTRL-PRIV",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-005",
+        "question": "Which DORA article sets out the key contractual provisions for the use of ICT services provided by ICT third-party service providers?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "MAP-DORA-002",
+          "SYN-POL-OUT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-006",
+        "question": "What right does Article 17 of the GDPR give to data subjects?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-007",
+        "question": "From what date do the AI Act prohibitions on certain AI practices apply?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-008",
+        "question": "From what date do the AI Act obligations for high-risk AI systems listed in Annex III apply?",
+        "expected": [
+          "OFF-AIACT"
+        ],
+        "retrieved": [
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-009",
+        "question": "From what date do the AI Act obligations for high-risk AI systems listed in Annex III apply?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-010",
+        "question": "Vanaf wanneer gelden de verplichtingen van de AI-verordening voor AI-systemen met een hoog risico uit bijlage III?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIOMNIBUS",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-015",
+        "question": "Who must approve outsourcing of a critical ICT service?",
+        "expected": [
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "SYN-POL-OUT",
+          "OFF-DORA"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-016",
+        "question": "Who had to approve outsourcing of a critical ICT service?",
+        "expected": [
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "SYN-POL-OUT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5
+      },
+      {
+        "id": "bk-017",
+        "question": "Did our outsourcing policy require an exit strategy for ICT services supporting critical functions?",
+        "expected": [
+          "OFF-DORA",
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "SYN-POL-OUT",
+          "OFF-DORA"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-018",
+        "question": "Is our internal deadline for notifying a personal data breach to the supervisory authority in conflict with the GDPR?",
+        "expected": [
+          "SYN-POL-PRIV",
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "SYN-POL-PRIV",
+          "MAP-PRIV-001",
+          "SYN-CTRL-PRIV"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-019",
+        "question": "Which internal control implements GDPR Article 33?",
+        "expected": [
+          "MAP-PRIV-001",
+          "SYN-CTRL-PRIV"
+        ],
+        "retrieved": [
+          "SYN-CTRL-PRIV",
+          "MAP-PRIV-001",
+          "SYN-POL-PRIV",
+          "OFF-GDPR",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-020",
+        "question": "Aan wie moet een ernstig ICT-incident worden gemeld en binnen welke termijn?",
+        "expected": [
+          "SYN-PROC-INC"
+        ],
+        "retrieved": [
+          "SYN-PROC-INC",
+          "OFF-DORA"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      }
+    ],
+    "hybrid_rrf": [
+      {
+        "id": "bk-001",
+        "question": "From what date does DORA apply?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "SYN-POL-OUT",
+          "MAP-DORA-001",
+          "OFF-AIOMNIBUS",
+          "OFF-DORA"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.2
+      },
+      {
+        "id": "bk-002",
+        "question": "Vanaf welke datum is de DORA-verordening van toepassing?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "SYN-POL-OUT",
+          "MAP-DORA-002",
+          "MAP-DORA-001",
+          "SYN-PROC-INC",
+          "OFF-DORA"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.2
+      },
+      {
+        "id": "bk-003",
+        "question": "Within what time must a controller notify a personal data breach to the supervisory authority under the GDPR?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "SYN-POL-PRIV"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-004",
+        "question": "Binnen welke termijn moet een inbreuk in verband met persoonsgegevens aan de toezichthoudende autoriteit worden gemeld?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "SYN-PROC-INC",
+          "SYN-POL-DATA",
+          "SYN-POL-PRIV",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-005",
+        "question": "Which DORA article sets out the key contractual provisions for the use of ICT services provided by ICT third-party service providers?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "MAP-DORA-002"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-006",
+        "question": "What right does Article 17 of the GDPR give to data subjects?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-007",
+        "question": "From what date do the AI Act prohibitions on certain AI practices apply?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIOMNIBUS",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-008",
+        "question": "From what date do the AI Act obligations for high-risk AI systems listed in Annex III apply?",
+        "expected": [
+          "OFF-AIACT"
+        ],
+        "retrieved": [
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-009",
+        "question": "From what date do the AI Act obligations for high-risk AI systems listed in Annex III apply?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIOMNIBUS",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-010",
+        "question": "Vanaf wanneer gelden de verplichtingen van de AI-verordening voor AI-systemen met een hoog risico uit bijlage III?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-015",
+        "question": "Who must approve outsourcing of a critical ICT service?",
+        "expected": [
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "SYN-POL-OUT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5
+      },
+      {
+        "id": "bk-016",
+        "question": "Who had to approve outsourcing of a critical ICT service?",
+        "expected": [
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "bk-017",
+        "question": "Did our outsourcing policy require an exit strategy for ICT services supporting critical functions?",
+        "expected": [
+          "OFF-DORA",
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA"
+        ],
+        "recall@5": 0.5,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-018",
+        "question": "Is our internal deadline for notifying a personal data breach to the supervisory authority in conflict with the GDPR?",
+        "expected": [
+          "SYN-POL-PRIV",
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIACT",
+          "SYN-POL-PRIV",
+          "MAP-PRIV-001"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-019",
+        "question": "Which internal control implements GDPR Article 33?",
+        "expected": [
+          "MAP-PRIV-001",
+          "SYN-CTRL-PRIV"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIOMNIBUS",
+          "SYN-CTRL-PRIV",
+          "MAP-PRIV-001"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "bk-020",
+        "question": "Aan wie moet een ernstig ICT-incident worden gemeld en binnen welke termijn?",
+        "expected": [
+          "SYN-PROC-INC"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "SYN-PROC-INC"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5
+      }
+    ],
+    "no_as_of": [
+      {
+        "id": "bk-001",
+        "question": "From what date does DORA apply?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "SYN-POL-OUT",
+          "MAP-DORA-001",
+          "OFF-DORA",
+          "OFF-GDPR"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.25
+      },
+      {
+        "id": "bk-002",
+        "question": "Vanaf welke datum is de DORA-verordening van toepassing?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "SYN-POL-OUT",
+          "MAP-DORA-002",
+          "MAP-DORA-001",
+          "SYN-PROC-INC",
+          "OFF-DORA"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.2
+      },
+      {
+        "id": "bk-003",
+        "question": "Within what time must a controller notify a personal data breach to the supervisory authority under the GDPR?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "SYN-POL-PRIV"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-004",
+        "question": "Binnen welke termijn moet een inbreuk in verband met persoonsgegevens aan de toezichthoudende autoriteit worden gemeld?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "SYN-PROC-INC",
+          "SYN-POL-DATA",
+          "SYN-POL-PRIV",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-005",
+        "question": "Which DORA article sets out the key contractual provisions for the use of ICT services provided by ICT third-party service providers?",
+        "expected": [
+          "OFF-DORA"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "MAP-DORA-002"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-006",
+        "question": "What right does Article 17 of the GDPR give to data subjects?",
+        "expected": [
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-007",
+        "question": "From what date do the AI Act prohibitions on certain AI practices apply?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-008",
+        "question": "From what date do the AI Act obligations for high-risk AI systems listed in Annex III apply?",
+        "expected": [
+          "OFF-AIACT"
+        ],
+        "retrieved": [
+          "OFF-AIOMNIBUS",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5
+      },
+      {
+        "id": "bk-009",
+        "question": "From what date do the AI Act obligations for high-risk AI systems listed in Annex III apply?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIOMNIBUS",
+          "OFF-AIACT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-010",
+        "question": "Vanaf wanneer gelden de verplichtingen van de AI-verordening voor AI-systemen met een hoog risico uit bijlage III?",
+        "expected": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "retrieved": [
+          "OFF-AIACT",
+          "OFF-AIOMNIBUS"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-015",
+        "question": "Who must approve outsourcing of a critical ICT service?",
+        "expected": [
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "SYN-POL-OUT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5
+      },
+      {
+        "id": "bk-016",
+        "question": "Who had to approve outsourcing of a critical ICT service?",
+        "expected": [
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "bk-017",
+        "question": "Did our outsourcing policy require an exit strategy for ICT services supporting critical functions?",
+        "expected": [
+          "OFF-DORA",
+          "SYN-POL-OUT"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "SYN-POL-OUT"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-018",
+        "question": "Is our internal deadline for notifying a personal data breach to the supervisory authority in conflict with the GDPR?",
+        "expected": [
+          "SYN-POL-PRIV",
+          "OFF-GDPR"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIACT",
+          "SYN-POL-PRIV",
+          "MAP-PRIV-001"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "bk-019",
+        "question": "Which internal control implements GDPR Article 33?",
+        "expected": [
+          "MAP-PRIV-001",
+          "SYN-CTRL-PRIV"
+        ],
+        "retrieved": [
+          "OFF-GDPR",
+          "OFF-AIOMNIBUS",
+          "SYN-CTRL-PRIV",
+          "MAP-PRIV-001"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "bk-020",
+        "question": "Aan wie moet een ernstig ICT-incident worden gemeld en binnen welke termijn?",
+        "expected": [
+          "SYN-PROC-INC"
+        ],
+        "retrieved": [
+          "OFF-DORA",
+          "SYN-PROC-INC"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5
+      }
+    ]
+  }
+}

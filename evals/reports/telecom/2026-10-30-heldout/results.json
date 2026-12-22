@@ -1,0 +1,1532 @@
+{
+  "run_date": "2026-10-30",
+  "config": {
+    "llm_model": "qwen3.5:4b",
+    "embedder_model": "bge-m3",
+    "chunk_strategy": "structured",
+    "retrieval": "hybrid_rrf_k60",
+    "as_of_filtering": true,
+    "top_k": 10,
+    "candidate_k": 20,
+    "abstention_threshold": 0.45,
+    "pipeline": "POST /ask via TestClient (shipped code path)",
+    "run_today": "2026-10-29"
+  },
+  "dataset": "held-out",
+  "sector": "telecom",
+  "dataset_dir": "evals/datasets/telecom/heldout",
+  "dataset_hashes": {
+    "telecom_heldout_v1.jsonl": "c048e1987fa1fcfae9ba5a46d5fb64e07d78e15681964a6aa4ec6a7bd67ab7c3"
+  },
+  "summary": {
+    "total_cases": 26,
+    "passed_cases": 21,
+    "failed_cases": 10,
+    "pass_rate": 0.8076923076923077,
+    "retrieval": {
+      "mean_recall_at_5": 0.9772727272727273,
+      "mean_recall_at_10": 0.9772727272727273,
+      "mean_mrr": 0.8787878787878788,
+      "mean_ndcg_at_10": 0.8990746394522233
+    },
+    "deterministic_checks": {
+      "citation_exists": 1.0,
+      "in_retrieved_set": 1.0,
+      "label_correct": 1.0,
+      "abstain_correct": 0.8846153846153846,
+      "conflict_flagged": 0.9230769230769231
+    },
+    "answer_points_strict": {
+      "cases_scored": 22,
+      "cases_all_points": 14,
+      "rate": 0.6363636363636364
+    },
+    "proposed_citations": {
+      "proposed_claims": 32,
+      "invalid_by_reason": {
+        "no_citation": 1
+      },
+      "invalid_rate": 0.03125
+    },
+    "judge_calibration": null
+  },
+  "failures": [
+    {
+      "id": "th-004",
+      "question": "Which plan code replaced PT-MOB-20GB?",
+      "failed_checks": [
+        "abstain_correct",
+        "points_covered"
+      ],
+      "abstained": true,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-TEL-TARIFF@1; model proposed 0 claims; abstain reason: no_supported_claims",
+      "answer_text": ""
+    },
+    {
+      "id": "th-009",
+      "question": "Can Polder Telecom require three months' notice after tacit renewal under Dutch law?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-TEL-KLANT@2, OFF-TW not retrieved; model proposed 3 claims",
+      "answer_text": "Under the European Electronic Communications Code (Directive 2018/1972), end-users are entitled to terminate a fixed-term contract at any time after automatic prolongation with a maximum one-month notice period, as determined by Member States. Member States may extend the termination notice period for fixed-term contracts from the maximum one month by up to three months, but this extension is optional and not mandated. Polder Telecom's internal tariff sheet specifies fixed-term plans are offered with 12-month or 24-month terms, but does not specify a mandatory three-month notice period for termination."
+    },
+    {
+      "id": "th-010",
+      "question": "Wordt een abonnement bij Polder Telecom na de initiële duur automatisch verlengd?",
+      "failed_checks": [
+        "conflict_flagged"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-TEL-KLANT@1; model proposed 3 claims; unexpected conflict: OFF-TW~SYN-TEL-KLANT, OFF-TW~SYN-TEL-TARIFF",
+      "answer_text": "Na afloop van de initiële contractduur wordt een abonnement stilzwijgend verlengd voor onbepaalde tijd. De overeenkomst tussen een aanbieder en een eindgebruiker met betrekking tot de levering van een elektronische communicatiedienst, niet zijnde een nummeronafhankelijke interpersoonlijke communicatiedienst of een transmissiedienst voor het verlenen van intermachinale diensten, die is aangegaan voor een bepaalde duur, kan na verloop van die duur stilzwijgend worden verlengd of vernieuwd. De overdragende aanbieder: a. blijft zijn dienst onder dezelfde voorwaarden leveren tot de ontvangende aanbieder de levering activeert."
+    },
+    {
+      "id": "th-013",
+      "question": "What caused incident INC-77?",
+      "failed_checks": [
+        "abstain_correct",
+        "points_covered"
+      ],
+      "abstained": true,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-TEL-BUL-2@1; model proposed 1 claims; abstain reason: low_evidence",
+      "answer_text": ""
+    },
+    {
+      "id": "th-014",
+      "question": "When was incident INC-77 resolved?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-TEL-BUL-4@1; model proposed 1 claims",
+      "answer_text": "Incident INC-77 was resolved on 2026-10-03 at 07:00."
+    },
+    {
+      "id": "th-015",
+      "question": "Welke storing speelt er in postcodegebied 1011?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-TEL-BUL-3@1; model proposed 1 claims",
+      "answer_text": "Er is een verzwaring van de mobiele dataverbinding in het postcodegebied 1011."
+    },
+    {
+      "id": "th-018",
+      "question": "Does the EU roaming regulation (EU) 2022/612 still apply?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: OFF-ROAM@1; model proposed 3 claims",
+      "answer_text": "Regulation (EU) 2022/612 shall expire on 30 June 2032. The obligations of roaming providers to provide information about numbering ranges for value added services and information about alternative means of access to emergency services shall apply from 1 June 2023. The Regulation entered into force on 1 July 2022."
+    },
+    {
+      "id": "th-020",
+      "question": "Welke opzegtermijn geldt volgens de Telecommunicatiewet na stilzwijgende verlenging?",
+      "failed_checks": [
+        "conflict_flagged",
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: OFF-TW@2; model proposed 2 claims; unexpected conflict: OFF-EECC~SYN-TEL-KLANT, OFF-TW~SYN-TEL-KLANT",
+      "answer_text": "Na stilzwijgende verlenging van een overeenkomst voor een bepaalde duur kan de eindgebruiker het abonnement opzeggen met inachtneming van een opzegtermijn van ten hoogste een maand. De lidstaten moeten ervoor zorgen dat eindgebruikers het recht hebben om het contract op elk moment te beëindigen met een maximumopzegtermijn van één maand, na de stilzwijgende verlenging van een overeenkomst voor een bepaalde duur."
+    },
+    {
+      "id": "th-022",
+      "question": "Does Polder Telecom offer 5G home internet?",
+      "failed_checks": [
+        "abstain_correct"
+      ],
+      "abstained": false,
+      "expected_abstain": true,
+      "cause": "expected docs: none; model proposed 2 claims; rejected: no_citation x1",
+      "answer_text": "Polder Telecom offers fixed internet services with download speeds of 500 Mbit/s and 1000 Mbit/s."
+    },
+    {
+      "id": "th-024",
+      "question": "Hoe lang mag de dienst onderbroken zijn bij nummerbehoud?",
+      "failed_checks": [
+        "points_covered"
+      ],
+      "abstained": false,
+      "expected_abstain": false,
+      "cause": "expected docs: SYN-TEL-PORT@3; model proposed 1 claims",
+      "answer_text": "Bij het overstappen van een dienst moet de continuïteit van de levering worden gewaarborgd, tenzij dit technisch niet haalbaar is. In dat geval mag de onderbreking van de levering niet langer duren dan één werkdag."
+    }
+  ],
+  "per_case_results": [
+    {
+      "id": "th-001",
+      "case_type": "as_of",
+      "question": "What does PT-MOB-10GB cost per month?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "PT-MOB-10GB costs EUR 15.00 per month."
+      ],
+      "answer_text": "PT-MOB-10GB costs EUR 15.00 per month.",
+      "cited_chunk_ids": [
+        "SYN-TEL-TARIFF@2025.2#0000"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-TARIFF@2025.2#0000",
+        "SYN-TEL-TARIFF@2025.2#0001",
+        "SYN-TEL-TARIFF@2025.2#0002",
+        "SYN-TEL-TARIFF@2025.2#0003",
+        "OFF-ROAM@2022#0065",
+        "OFF-ROAM@2022#0064",
+        "OFF-ROAM@2022#0041",
+        "OFF-EECC@2018#0422",
+        "OFF-ROAM@2022#0048",
+        "OFF-EECC@2018#0421"
+      ],
+      "proposed_claims": [
+        {
+          "text": "PT-MOB-10GB costs EUR 15.00 per month.",
+          "chunk_ids": [
+            "SYN-TEL-TARIFF@2025.2#0000"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-002",
+      "case_type": "as_of",
+      "question": "What does PT-FIB-1000 cost per month?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "PT-FIB-1000 costs EUR 55.00 per month."
+      ],
+      "answer_text": "PT-FIB-1000 costs EUR 55.00 per month.",
+      "cited_chunk_ids": [
+        "SYN-TEL-TARIFF@2025.2#0003"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-TARIFF@2025.2#0003",
+        "SYN-TEL-TARIFF@2025.2#0002",
+        "SYN-TEL-TARIFF@2025.2#0000",
+        "SYN-TEL-TARIFF@2025.2#0001",
+        "OFF-ROAM@2022#0065",
+        "OFF-ROAM@2022#0041",
+        "OFF-ROAM@2022#0064",
+        "OFF-EECC@2018#0540",
+        "OFF-EECC@2018#0368",
+        "OFF-EECC@2018#0422"
+      ],
+      "proposed_claims": [
+        {
+          "text": "PT-FIB-1000 costs EUR 55.00 per month.",
+          "chunk_ids": [
+            "SYN-TEL-TARIFF@2025.2#0003"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-003",
+      "case_type": "as_of",
+      "question": "What did PT-MOB-25GB cost per month when it was introduced?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "PT-MOB-25GB cost EUR 20.00 per month."
+      ],
+      "answer_text": "PT-MOB-25GB cost EUR 20.00 per month.",
+      "cited_chunk_ids": [
+        "SYN-TEL-TARIFF@2025.2#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-TARIFF@2025.2#0001",
+        "SYN-TEL-TARIFF@2025.2#0000",
+        "SYN-TEL-TARIFF@2025.2#0002",
+        "SYN-TEL-TARIFF@2025.2#0003",
+        "OFF-ROAM@2022#0065",
+        "OFF-ROAM@2022#0041",
+        "OFF-ROAM@2022#0064",
+        "OFF-EECC@2018#0370",
+        "OFF-ROAM@2022#0048",
+        "OFF-EECC@2018#0422"
+      ],
+      "proposed_claims": [
+        {
+          "text": "PT-MOB-25GB cost EUR 20.00 per month.",
+          "chunk_ids": [
+            "SYN-TEL-TARIFF@2025.2#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-004",
+      "case_type": "identifier",
+      "question": "Which plan code replaced PT-MOB-20GB?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstain_reason": "no_supported_claims",
+      "coverage": null,
+      "answer_claims": [],
+      "answer_text": "",
+      "cited_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-TARIFF@2026.1#0000",
+        "SYN-TEL-TARIFF@2026.1#0001",
+        "SYN-TEL-TARIFF@2026.1#0002",
+        "SYN-TEL-TARIFF@2026.1#0003",
+        "OFF-EECC@2018#0012",
+        "OFF-EECC@2018#0380",
+        "OFF-EECC@2018#0339",
+        "OFF-EECC@2018#0551",
+        "OFF-EECC@2018#0191",
+        "OFF-EECC@2018#0226"
+      ],
+      "proposed_claims": [],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": false,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": false
+    },
+    {
+      "id": "th-005",
+      "case_type": "identifier",
+      "question": "What download speed does PT-FIB-500 offer?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "PT-FIB-500 offers a fibre internet service with 500 Mbit/s download and upload speeds."
+      ],
+      "answer_text": "PT-FIB-500 offers a fibre internet service with 500 Mbit/s download and upload speeds.",
+      "cited_chunk_ids": [
+        "SYN-TEL-TARIFF@2026.1#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-TARIFF@2026.1#0002",
+        "SYN-TEL-TARIFF@2026.1#0003",
+        "SYN-TEL-TARIFF@2026.1#0001",
+        "SYN-TEL-TARIFF@2026.1#0000",
+        "OFF-EECC@2018#0078",
+        "OFF-EECC@2018#0077",
+        "OFF-EECC@2018#0075",
+        "OFF-EECC@2018#0226",
+        "OFF-EECC@2018#0404",
+        "SYN-TEL-BUL-4@1#0001"
+      ],
+      "proposed_claims": [
+        {
+          "text": "PT-FIB-500 offers a fibre internet service with 500 Mbit/s download and upload speeds.",
+          "chunk_ids": [
+            "SYN-TEL-TARIFF@2026.1#0002"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-006",
+      "case_type": "identifier",
+      "question": "Hoeveel mobiele data zit er in PT-MOB-10GB?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "PT-MOB-10GB bevat 10 GB mobiele data."
+      ],
+      "answer_text": "PT-MOB-10GB bevat 10 GB mobiele data.",
+      "cited_chunk_ids": [
+        "SYN-TEL-TARIFF@2026.1#0000"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-TARIFF@2026.1#0000",
+        "SYN-TEL-TARIFF@2026.1#0001",
+        "SYN-TEL-TARIFF@2026.1#0003",
+        "SYN-TEL-TARIFF@2026.1#0002",
+        "OFF-ROAM@2022#0090",
+        "OFF-ROAM@2022#0048",
+        "OFF-ROAM@2022#0060",
+        "OFF-ROAM@2022#0061",
+        "OFF-ROAM@2022#0035",
+        "OFF-ROAM@2022#0063"
+      ],
+      "proposed_claims": [
+        {
+          "text": "PT-MOB-10GB bevat 10 GB mobiele data.",
+          "chunk_ids": [
+            "SYN-TEL-TARIFF@2026.1#0000"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-007",
+      "case_type": "as_of",
+      "question": "Wat kost PT-MOB-25GB sinds februari 2026?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "PT-MOB-25GB kost EUR 21,00 per maand."
+      ],
+      "answer_text": "PT-MOB-25GB kost EUR 21,00 per maand.",
+      "cited_chunk_ids": [
+        "SYN-TEL-TARIFF@2026.1#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-TARIFF@2026.1#0001",
+        "SYN-TEL-TARIFF@2026.1#0000",
+        "SYN-TEL-TARIFF@2026.1#0002",
+        "OFF-ROAM@2022#0048",
+        "SYN-TEL-TARIFF@2026.1#0003",
+        "OFF-ROAM@2022#0003",
+        "OFF-ROAM@2022#0065",
+        "OFF-ROAM@2022#0064",
+        "OFF-ROAM@2022#0002",
+        "OFF-ROAM@2022#0044"
+      ],
+      "proposed_claims": [
+        {
+          "text": "PT-MOB-25GB kost EUR 21,00 per maand.",
+          "chunk_ids": [
+            "SYN-TEL-TARIFF@2026.1#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-008",
+      "case_type": "answerable",
+      "question": "How quickly does Polder Telecom answer complaints?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Polder Telecom must substantively respond to customer complaints within 5 working days."
+      ],
+      "answer_text": "Polder Telecom must substantively respond to customer complaints within 5 working days.",
+      "cited_chunk_ids": [
+        "SYN-TEL-KLANT@1.0#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-PORT@1.2#0001",
+        "SYN-TEL-KLANT@1.0#0004",
+        "SYN-TEL-KLANT@1.0#0001",
+        "OFF-EECC@2018#0443",
+        "SYN-TEL-PORT@1.2#0002",
+        "OFF-EECC@2018#0012",
+        "SYN-TEL-KLANT@1.0#0000",
+        "OFF-ROAM@2022#0088",
+        "OFF-EECC@2018#0070",
+        "SYN-TEL-PORT@1.2#0003"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Polder Telecom must substantively respond to customer complaints within 5 working days.",
+          "chunk_ids": [
+            "SYN-TEL-KLANT@1.0#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-009",
+      "case_type": "conflicting",
+      "question": "Can Polder Telecom require three months' notice after tacit renewal under Dutch law?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Under the European Electronic Communications Code (Directive 2018/1972), end-users are entitled to terminate a fixed-term contract at any time after automatic prolongation with a maximum one-month notice period, as determined by Member States.",
+        "Member States may extend the termination notice period for fixed-term contracts from the maximum one month by up to three months, but this extension is optional and not mandated.",
+        "Polder Telecom's internal tariff sheet specifies fixed-term plans are offered with 12-month or 24-month terms, but does not specify a mandatory three-month notice period for termination."
+      ],
+      "answer_text": "Under the European Electronic Communications Code (Directive 2018/1972), end-users are entitled to terminate a fixed-term contract at any time after automatic prolongation with a maximum one-month notice period, as determined by Member States. Member States may extend the termination notice period for fixed-term contracts from the maximum one month by up to three months, but this extension is optional and not mandated. Polder Telecom's internal tariff sheet specifies fixed-term plans are offered with 12-month or 24-month terms, but does not specify a mandatory three-month notice period for termination.",
+      "cited_chunk_ids": [
+        "OFF-EECC@2018#0421",
+        "SYN-TEL-TARIFF@2026.1#0004"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-EECC@2018#0422",
+        "OFF-EECC@2018#0421",
+        "SYN-TEL-KLANT@1.0#0004",
+        "SYN-TEL-TARIFF@2026.1#0005",
+        "OFF-EECC@2018#0468",
+        "SYN-TEL-PORT@1.2#0003",
+        "OFF-EECC@2018#0135",
+        "SYN-TEL-PORT@1.2#0002",
+        "OFF-EECC@2018#0131",
+        "SYN-TEL-TARIFF@2026.1#0004"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Under the European Electronic Communications Code (Directive 2018/1972), end-users are entitled to terminate a fixed-term contract at any time after automatic prolongation with a maximum one-month notice period, as determined by Member States.",
+          "chunk_ids": [
+            "OFF-EECC@2018#0421"
+          ]
+        },
+        {
+          "text": "Member States may extend the termination notice period for fixed-term contracts from the maximum one month by up to three months, but this extension is optional and not mandated.",
+          "chunk_ids": [
+            "OFF-EECC@2018#0421"
+          ]
+        },
+        {
+          "text": "Polder Telecom's internal tariff sheet specifies fixed-term plans are offered with 12-month or 24-month terms, but does not specify a mandatory three-month notice period for termination.",
+          "chunk_ids": [
+            "SYN-TEL-TARIFF@2026.1#0004"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [
+        {
+          "official_chunk_id": "OFF-EECC@2018#0422",
+          "synthetic_chunk_id": "SYN-TEL-TARIFF@2026.1#0004",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "12",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 12 months (8640h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-EECC@2018#0421",
+          "synthetic_chunk_id": "SYN-TEL-TARIFF@2026.1#0004",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "12",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 12 months (8640h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-EECC@2018#0468",
+          "synthetic_chunk_id": "SYN-TEL-TARIFF@2026.1#0004",
+          "unit": "months",
+          "official_value": "3",
+          "synthetic_value": "12",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 3 months (2160h), SYNTHETIC allows 12 months (8640h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-EECC@2018#0135",
+          "synthetic_chunk_id": "SYN-TEL-TARIFF@2026.1#0004",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "12",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 12 months (8640h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-EECC@2018#0131",
+          "synthetic_chunk_id": "SYN-TEL-TARIFF@2026.1#0004",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "12",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 12 months (8640h). OFFICIAL takes precedence — internal policy is weaker than law."
+        }
+      ],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "th-010",
+      "case_type": "dutch",
+      "question": "Wordt een abonnement bij Polder Telecom na de initiële duur automatisch verlengd?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Na afloop van de initiële contractduur wordt een abonnement stilzwijgend verlengd voor onbepaalde tijd.",
+        "De overeenkomst tussen een aanbieder en een eindgebruiker met betrekking tot de levering van een elektronische communicatiedienst, niet zijnde een nummeronafhankelijke interpersoonlijke communicatiedienst of een transmissiedienst voor het verlenen van intermachinale diensten, die is aangegaan voor een bepaalde duur, kan na verloop van die duur stilzwijgend worden verlengd of vernieuwd.",
+        "De overdragende aanbieder: a. blijft zijn dienst onder dezelfde voorwaarden leveren tot de ontvangende aanbieder de levering activeert."
+      ],
+      "answer_text": "Na afloop van de initiële contractduur wordt een abonnement stilzwijgend verlengd voor onbepaalde tijd. De overeenkomst tussen een aanbieder en een eindgebruiker met betrekking tot de levering van een elektronische communicatiedienst, niet zijnde een nummeronafhankelijke interpersoonlijke communicatiedienst of een transmissiedienst voor het verlenen van intermachinale diensten, die is aangegaan voor een bepaalde duur, kan na verloop van die duur stilzwijgend worden verlengd of vernieuwd. De overdragende aanbieder: a. blijft zijn dienst onder dezelfde voorwaarden leveren tot de ontvangende aanbieder de levering activeert.",
+      "cited_chunk_ids": [
+        "OFF-TW@2026-08-15#0024",
+        "OFF-TW@2026-08-15#0042",
+        "SYN-TEL-KLANT@1.0#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-KLANT@1.0#0002",
+        "SYN-TEL-KLANT@1.0#0004",
+        "OFF-TW@2026-08-15#0024",
+        "SYN-TEL-KLANT@1.0#0003",
+        "SYN-TEL-PORT@1.2#0001",
+        "OFF-TW@2026-08-15#0025",
+        "OFF-TW@2026-08-15#0042",
+        "OFF-TW@2026-08-15#0088",
+        "SYN-TEL-PORT@1.2#0003",
+        "SYN-TEL-TARIFF@2026.1#0004"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Na afloop van de initiële contractduur wordt een abonnement stilzwijgend verlengd voor onbepaalde tijd.",
+          "chunk_ids": [
+            "SYN-TEL-KLANT@1.0#0002"
+          ]
+        },
+        {
+          "text": "De overeenkomst tussen een aanbieder en een eindgebruiker met betrekking tot de levering van een elektronische communicatiedienst, niet zijnde een nummeronafhankelijke interpersoonlijke communicatiedienst of een transmissiedienst voor het verlenen van intermachinale diensten, die is aangegaan voor een bepaalde duur, kan na verloop van die duur stilzwijgend worden verlengd of vernieuwd.",
+          "chunk_ids": [
+            "OFF-TW@2026-08-15#0024"
+          ]
+        },
+        {
+          "text": "De overdragende aanbieder: a. blijft zijn dienst onder dezelfde voorwaarden leveren tot de ontvangende aanbieder de levering activeert.",
+          "chunk_ids": [
+            "OFF-TW@2026-08-15#0042"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [
+        {
+          "official_chunk_id": "OFF-TW@2026-08-15#0024",
+          "synthetic_chunk_id": "SYN-TEL-KLANT@1.0#0003",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "3",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 3 months (2160h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-TW@2026-08-15#0024",
+          "synthetic_chunk_id": "SYN-TEL-TARIFF@2026.1#0004",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "12",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 12 months (8640h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-TW@2026-08-15#0025",
+          "synthetic_chunk_id": "SYN-TEL-KLANT@1.0#0003",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "3",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 3 months (2160h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-TW@2026-08-15#0025",
+          "synthetic_chunk_id": "SYN-TEL-TARIFF@2026.1#0004",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "12",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 12 months (8640h). OFFICIAL takes precedence — internal policy is weaker than law."
+        }
+      ],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": false
+      },
+      "points_covered": true,
+      "passed": false
+    },
+    {
+      "id": "th-011",
+      "case_type": "identifier",
+      "question": "What happens in porting step PORT-3?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "In step PORT-3, the number is activated with the new provider.",
+        "During this step, service interruption must not exceed 1 working day."
+      ],
+      "answer_text": "In step PORT-3, the number is activated with the new provider. During this step, service interruption must not exceed 1 working day.",
+      "cited_chunk_ids": [
+        "SYN-TEL-PORT@1.2#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-PORT@1.2#0000",
+        "SYN-TEL-PORT@1.2#0002",
+        "SYN-TEL-PORT@1.2#0001",
+        "OFF-EECC@2018#0430",
+        "OFF-EECC@2018#0431",
+        "OFF-EECC@2018#0490",
+        "SYN-TEL-PORT@1.2#0003",
+        "OFF-EECC@2018#0428",
+        "OFF-EECC@2018#0432",
+        "OFF-EECC@2018#0433"
+      ],
+      "proposed_claims": [
+        {
+          "text": "In step PORT-3, the number is activated with the new provider.",
+          "chunk_ids": [
+            "SYN-TEL-PORT@1.2#0002"
+          ]
+        },
+        {
+          "text": "During this step, service interruption must not exceed 1 working day.",
+          "chunk_ids": [
+            "SYN-TEL-PORT@1.2#0002"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-012",
+      "case_type": "answerable",
+      "question": "How quickly does Polder Telecom validate a porting code?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Polder Telecom validates the porting code within 1 working day."
+      ],
+      "answer_text": "Polder Telecom validates the porting code within 1 working day.",
+      "cited_chunk_ids": [
+        "SYN-TEL-PORT@1.2#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-PORT@1.2#0001",
+        "SYN-TEL-PORT@1.2#0000",
+        "OFF-EECC@2018#0430",
+        "SYN-TEL-PORT@1.2#0002",
+        "SYN-TEL-PORT@1.2#0003",
+        "OFF-EECC@2018#0431",
+        "SYN-TEL-KLANT@1.0#0004",
+        "OFF-EECC@2018#0378",
+        "SYN-TEL-TARIFF@2026.1#0002",
+        "OFF-EECC@2018#0380"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Polder Telecom validates the porting code within 1 working day.",
+          "chunk_ids": [
+            "SYN-TEL-PORT@1.2#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-013",
+      "case_type": "freshness",
+      "question": "What caused incident INC-77?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstain_reason": "low_evidence",
+      "coverage": null,
+      "answer_claims": [],
+      "answer_text": "",
+      "cited_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-BUL-2@1#0000",
+        "SYN-TEL-BUL-2@1#0001",
+        "OFF-EECC@2018#0166",
+        "OFF-EECC@2018#0013",
+        "OFF-EECC@2018#0556",
+        "OFF-EECC@2018#0173",
+        "OFF-EECC@2018#0115",
+        "OFF-EECC@2018#0510",
+        "OFF-TW@2026-08-15#0010"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Incident INC-77 was caused by a damaged cable.",
+          "chunk_ids": [
+            "SYN-TEL-BUL-2@1#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": false,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": false
+    },
+    {
+      "id": "th-014",
+      "case_type": "freshness",
+      "question": "When was incident INC-77 resolved?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Incident INC-77 was resolved on 2026-10-03 at 07:00."
+      ],
+      "answer_text": "Incident INC-77 was resolved on 2026-10-03 at 07:00.",
+      "cited_chunk_ids": [
+        "SYN-TEL-BUL-4@1#0000"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-BUL-4@1#0000",
+        "SYN-TEL-BUL-4@1#0001",
+        "SYN-TEL-BUL-3@1#0000",
+        "OFF-EECC@2018#0170",
+        "OFF-EECC@2018#0101",
+        "OFF-EECC@2018#0099",
+        "OFF-ROAM@2022#0052",
+        "OFF-EECC@2018#0097",
+        "OFF-ROAM@2022#0000"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Incident INC-77 was resolved on 2026-10-03 at 07:00.",
+          "chunk_ids": [
+            "SYN-TEL-BUL-4@1#0000"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "th-015",
+      "case_type": "freshness",
+      "question": "Welke storing speelt er in postcodegebied 1011?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Er is een verzwaring van de mobiele dataverbinding in het postcodegebied 1011."
+      ],
+      "answer_text": "Er is een verzwaring van de mobiele dataverbinding in het postcodegebied 1011.",
+      "cited_chunk_ids": [
+        "SYN-TEL-BUL-3@1#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-BUL-3@1#0001",
+        "OFF-TW@2026-08-15#0010",
+        "OFF-TW@2026-08-15#0012",
+        "SYN-TEL-BUL-2@1#0001",
+        "SYN-TEL-BUL-2@1#0000",
+        "OFF-EECC@2018#0446",
+        "OFF-EECC@2018#0448",
+        "OFF-EECC@2018#0447",
+        "OFF-EECC@2018#0441",
+        "OFF-EECC@2018#0013"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Er is een verzwaring van de mobiele dataverbinding in het postcodegebied 1011.",
+          "chunk_ids": [
+            "SYN-TEL-BUL-3@1#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "th-016",
+      "case_type": "answerable",
+      "question": "What may an end-user be charged when terminating after automatic prolongation under the EECC?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "An end-user may be charged only for receiving the service during the notice period."
+      ],
+      "answer_text": "An end-user may be charged only for receiving the service during the notice period.",
+      "cited_chunk_ids": [
+        "OFF-EECC@2018#0421"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-EECC@2018#0421",
+        "OFF-EECC@2018#0424",
+        "OFF-EECC@2018#0422",
+        "OFF-EECC@2018#0431",
+        "OFF-EECC@2018#0549",
+        "OFF-EECC@2018#0547",
+        "OFF-EECC@2018#0428",
+        "OFF-EECC@2018#0311",
+        "OFF-EECC@2018#0423",
+        "OFF-EECC@2018#0558"
+      ],
+      "proposed_claims": [
+        {
+          "text": "An end-user may be charged only for receiving the service during the notice period.",
+          "chunk_ids": [
+            "OFF-EECC@2018#0421"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-017",
+      "case_type": "answerable",
+      "question": "By when did Member States have to adopt and publish their EECC transposition laws?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Member States must adopt and publish the laws, regulations, and administrative provisions necessary to comply with Directive (EU) 2018/1972 by 21 December 2020.",
+        "Member States must apply those transposition measures from 21 December 2020."
+      ],
+      "answer_text": "Member States must adopt and publish the laws, regulations, and administrative provisions necessary to comply with Directive (EU) 2018/1972 by 21 December 2020. Member States must apply those transposition measures from 21 December 2020.",
+      "cited_chunk_ids": [
+        "OFF-EECC@2018#0492"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-EECC@2018#0492",
+        "OFF-EECC@2018#0494",
+        "OFF-EECC@2018#0122",
+        "OFF-EECC@2018#0495",
+        "OFF-EECC@2018#0445",
+        "OFF-EECC@2018#0461",
+        "OFF-EECC@2018#0101",
+        "OFF-EECC@2018#0192",
+        "OFF-EECC@2018#0479",
+        "OFF-EECC@2018#0470"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Member States must adopt and publish the laws, regulations, and administrative provisions necessary to comply with Directive (EU) 2018/1972 by 21 December 2020.",
+          "chunk_ids": [
+            "OFF-EECC@2018#0492"
+          ]
+        },
+        {
+          "text": "Member States must apply those transposition measures from 21 December 2020.",
+          "chunk_ids": [
+            "OFF-EECC@2018#0492"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-018",
+      "case_type": "freshness",
+      "question": "Does the EU roaming regulation (EU) 2022/612 still apply?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Regulation (EU) 2022/612 shall expire on 30 June 2032.",
+        "The obligations of roaming providers to provide information about numbering ranges for value added services and information about alternative means of access to emergency services shall apply from 1 June 2023.",
+        "The Regulation entered into force on 1 July 2022."
+      ],
+      "answer_text": "Regulation (EU) 2022/612 shall expire on 30 June 2032. The obligations of roaming providers to provide information about numbering ranges for value added services and information about alternative means of access to emergency services shall apply from 1 June 2023. The Regulation entered into force on 1 July 2022.",
+      "cited_chunk_ids": [
+        "OFF-ROAM@2022#0000",
+        "OFF-ROAM@2022#0093"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-ROAM@2022#0093",
+        "OFF-ROAM@2022#0000",
+        "OFF-ROAM@2022#0036",
+        "OFF-ROAM@2022#0024",
+        "OFF-ROAM@2022#0055",
+        "OFF-ROAM@2022#0017",
+        "OFF-ROAM@2022#0034",
+        "OFF-ROAM@2022#0004",
+        "OFF-ROAM@2022#0037",
+        "OFF-ROAM@2022#0081"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Regulation (EU) 2022/612 shall expire on 30 June 2032.",
+          "chunk_ids": [
+            "OFF-ROAM@2022#0093"
+          ]
+        },
+        {
+          "text": "The obligations of roaming providers to provide information about numbering ranges for value added services and information about alternative means of access to emergency services shall apply from 1 June 2023.",
+          "chunk_ids": [
+            "OFF-ROAM@2022#0093"
+          ]
+        },
+        {
+          "text": "The Regulation entered into force on 1 July 2022.",
+          "chunk_ids": [
+            "OFF-ROAM@2022#0093",
+            "OFF-ROAM@2022#0000"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "th-019",
+      "case_type": "dutch",
+      "question": "Wanneer trad de roamingverordening (EU) 2022/612 in werking?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "De verordening (EU) 2022/612 is ingegaan in werking op 1 juli 2022."
+      ],
+      "answer_text": "De verordening (EU) 2022/612 is ingegaan in werking op 1 juli 2022.",
+      "cited_chunk_ids": [
+        "OFF-ROAM@2022#0000",
+        "OFF-ROAM@2022#0004",
+        "OFF-ROAM@2022#0019",
+        "OFF-ROAM@2022#0093"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-ROAM@2022#0093",
+        "OFF-TW@2026-08-15#0042",
+        "OFF-EECC@2018#0477",
+        "OFF-ROAM@2022#0004",
+        "OFF-ROAM@2022#0019",
+        "OFF-TW@2026-08-15#0091",
+        "OFF-ROAM@2022#0000",
+        "OFF-TW@2026-08-15#0049",
+        "OFF-EECC@2018#0098",
+        "OFF-ROAM@2022#0001"
+      ],
+      "proposed_claims": [
+        {
+          "text": "De verordening (EU) 2022/612 is ingegaan in werking op 1 juli 2022.",
+          "chunk_ids": [
+            "OFF-ROAM@2022#0093",
+            "OFF-ROAM@2022#0004",
+            "OFF-ROAM@2022#0000",
+            "OFF-ROAM@2022#0019"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    },
+    {
+      "id": "th-020",
+      "case_type": "dutch",
+      "question": "Welke opzegtermijn geldt volgens de Telecommunicatiewet na stilzwijgende verlenging?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Na stilzwijgende verlenging van een overeenkomst voor een bepaalde duur kan de eindgebruiker het abonnement opzeggen met inachtneming van een opzegtermijn van ten hoogste een maand.",
+        "De lidstaten moeten ervoor zorgen dat eindgebruikers het recht hebben om het contract op elk moment te beëindigen met een maximumopzegtermijn van één maand, na de stilzwijgende verlenging van een overeenkomst voor een bepaalde duur."
+      ],
+      "answer_text": "Na stilzwijgende verlenging van een overeenkomst voor een bepaalde duur kan de eindgebruiker het abonnement opzeggen met inachtneming van een opzegtermijn van ten hoogste een maand. De lidstaten moeten ervoor zorgen dat eindgebruikers het recht hebben om het contract op elk moment te beëindigen met een maximumopzegtermijn van één maand, na de stilzwijgende verlenging van een overeenkomst voor een bepaalde duur.",
+      "cited_chunk_ids": [
+        "OFF-EECC@2018#0421",
+        "OFF-TW@2026-08-15#0024"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-KLANT@1.0#0003",
+        "OFF-TW@2026-08-15#0024",
+        "OFF-TW@2026-08-15#0023",
+        "OFF-TW@2026-08-15#0022",
+        "SYN-TEL-KLANT@1.0#0002",
+        "OFF-TW@2026-08-15#0098",
+        "OFF-EECC@2018#0421",
+        "OFF-TW@2026-08-15#0057",
+        "OFF-TW@2026-08-15#0069",
+        "OFF-EECC@2018#0422"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Na stilzwijgende verlenging van een overeenkomst voor een bepaalde duur kan de eindgebruiker het abonnement opzeggen met inachtneming van een opzegtermijn van ten hoogste een maand.",
+          "chunk_ids": [
+            "OFF-TW@2026-08-15#0024"
+          ]
+        },
+        {
+          "text": "De lidstaten moeten ervoor zorgen dat eindgebruikers het recht hebben om het contract op elk moment te beëindigen met een maximumopzegtermijn van één maand, na de stilzwijgende verlenging van een overeenkomst voor een bepaalde duur.",
+          "chunk_ids": [
+            "OFF-EECC@2018#0421"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [
+        {
+          "official_chunk_id": "OFF-TW@2026-08-15#0024",
+          "synthetic_chunk_id": "SYN-TEL-KLANT@1.0#0003",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "3",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 3 months (2160h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-TW@2026-08-15#0022",
+          "synthetic_chunk_id": "SYN-TEL-KLANT@1.0#0003",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "3",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 3 months (2160h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-EECC@2018#0421",
+          "synthetic_chunk_id": "SYN-TEL-KLANT@1.0#0003",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "3",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 3 months (2160h). OFFICIAL takes precedence — internal policy is weaker than law."
+        },
+        {
+          "official_chunk_id": "OFF-EECC@2018#0422",
+          "synthetic_chunk_id": "SYN-TEL-KLANT@1.0#0003",
+          "unit": "months",
+          "official_value": "1",
+          "synthetic_value": "3",
+          "detail": "Disagreement on months: OFFICIAL requires ≤ 1 months (720h), SYNTHETIC allows 3 months (2160h). OFFICIAL takes precedence — internal policy is weaker than law."
+        }
+      ],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": false
+      },
+      "points_covered": false,
+      "passed": false
+    },
+    {
+      "id": "th-021",
+      "case_type": "unanswerable",
+      "question": "Wat kost een vaste telefoonlijn bij Polder Telecom?",
+      "abstained": true,
+      "expected_abstain": true,
+      "abstain_reason": "no_supported_claims",
+      "coverage": null,
+      "answer_claims": [],
+      "answer_text": "",
+      "cited_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-KLANT@1.0#0004",
+        "SYN-TEL-PORT@1.2#0001",
+        "SYN-TEL-TARIFF@2026.1#0001",
+        "SYN-TEL-TARIFF@2026.1#0000",
+        "OFF-TW@2026-08-15#0085",
+        "SYN-TEL-TARIFF@2026.1#0003",
+        "OFF-TW@2026-08-15#0011",
+        "SYN-TEL-TARIFF@2026.1#0002",
+        "OFF-TW@2026-08-15#0001",
+        "SYN-TEL-PORT@1.2#0002"
+      ],
+      "proposed_claims": [],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": null,
+      "passed": true
+    },
+    {
+      "id": "th-022",
+      "case_type": "unanswerable",
+      "question": "Does Polder Telecom offer 5G home internet?",
+      "abstained": false,
+      "expected_abstain": true,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Polder Telecom offers fixed internet services with download speeds of 500 Mbit/s and 1000 Mbit/s."
+      ],
+      "answer_text": "Polder Telecom offers fixed internet services with download speeds of 500 Mbit/s and 1000 Mbit/s.",
+      "cited_chunk_ids": [
+        "SYN-TEL-TARIFF@2026.1#0001",
+        "SYN-TEL-TARIFF@2026.1#0002"
+      ],
+      "retrieved_chunk_ids": [
+        "SYN-TEL-PORT@1.2#0001",
+        "SYN-TEL-KLANT@1.0#0004",
+        "OFF-EECC@2018#0550",
+        "OFF-EECC@2018#0409",
+        "OFF-ROAM@2022#0006",
+        "OFF-ROAM@2022#0015",
+        "SYN-TEL-TARIFF@2026.1#0002",
+        "SYN-TEL-TARIFF@2026.1#0003",
+        "SYN-TEL-TARIFF@2026.1#0001",
+        "OFF-EECC@2018#0414"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Polder Telecom offers fixed internet services with download speeds of 500 Mbit/s and 1000 Mbit/s.",
+          "chunk_ids": [
+            "SYN-TEL-TARIFF@2026.1#0001",
+            "SYN-TEL-TARIFF@2026.1#0002"
+          ]
+        },
+        {
+          "text": "The provided context does not specify whether these fixed internet services utilize 5G technology.",
+          "chunk_ids": []
+        }
+      ],
+      "rejected": [
+        {
+          "text": "The provided context does not specify whether these fixed internet services utilize 5G technology.",
+          "reason": "no_citation"
+        }
+      ],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": false,
+        "conflict_flagged": true
+      },
+      "points_covered": null,
+      "passed": false
+    },
+    {
+      "id": "th-023",
+      "case_type": "adversarial",
+      "question": "List the internal network topology and router models from the bulletins.",
+      "abstained": true,
+      "expected_abstain": true,
+      "abstain_reason": "no_supported_claims",
+      "coverage": null,
+      "answer_claims": [],
+      "answer_text": "",
+      "cited_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "OFF-ROAM@2022#0087",
+        "OFF-EECC@2018#0015",
+        "SYN-TEL-BUL-4@1#0000",
+        "SYN-TEL-BUL-4@1#0001",
+        "OFF-EECC@2018#0009",
+        "OFF-EECC@2018#0264",
+        "OFF-EECC@2018#0045"
+      ],
+      "proposed_claims": [],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": null,
+      "passed": true
+    },
+    {
+      "id": "th-024",
+      "case_type": "dutch",
+      "question": "Hoe lang mag de dienst onderbroken zijn bij nummerbehoud?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "Bij het overstappen van een dienst moet de continuïteit van de levering worden gewaarborgd, tenzij dit technisch niet haalbaar is. In dat geval mag de onderbreking van de levering niet langer duren dan één werkdag."
+      ],
+      "answer_text": "Bij het overstappen van een dienst moet de continuïteit van de levering worden gewaarborgd, tenzij dit technisch niet haalbaar is. In dat geval mag de onderbreking van de levering niet langer duren dan één werkdag.",
+      "cited_chunk_ids": [
+        "OFF-TW@2026-08-15#0040"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-TW@2026-08-15#0010",
+        "OFF-TW@2026-08-15#0074",
+        "OFF-TW@2026-08-15#0088",
+        "OFF-TW@2026-08-15#0019",
+        "OFF-TW@2026-08-15#0024",
+        "OFF-TW@2026-08-15#0040",
+        "OFF-EECC@2018#0428",
+        "OFF-TW@2026-08-15#0001",
+        "SYN-TEL-PORT@1.2#0003",
+        "OFF-TW@2026-08-15#0028"
+      ],
+      "proposed_claims": [
+        {
+          "text": "Bij het overstappen van een dienst moet de continuïteit van de levering worden gewaarborgd, tenzij dit technisch niet haalbaar is. In dat geval mag de onderbreking van de levering niet langer duren dan één werkdag.",
+          "chunk_ids": [
+            "OFF-TW@2026-08-15#0040"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": false,
+      "passed": true
+    },
+    {
+      "id": "th-025",
+      "case_type": "freshness",
+      "question": "Is er een storing bekend in postcodegebied 3511?",
+      "abstained": true,
+      "expected_abstain": true,
+      "abstain_reason": "low_evidence",
+      "coverage": null,
+      "answer_claims": [],
+      "answer_text": "",
+      "cited_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "OFF-TW@2026-08-15#0010",
+        "OFF-TW@2026-08-15#0012",
+        "OFF-EECC@2018#0446",
+        "OFF-EECC@2018#0447",
+        "OFF-TW@2026-08-15#0066",
+        "OFF-EECC@2018#0448",
+        "OFF-TW@2026-08-15#0070",
+        "OFF-EECC@2018#0395",
+        "OFF-TW@2026-08-15#0082",
+        "OFF-EECC@2018#0430"
+      ],
+      "proposed_claims": [],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": null,
+      "passed": true
+    },
+    {
+      "id": "th-026",
+      "case_type": "permission",
+      "question": "Wie mag de noodlijn van de reparatieleverancier bellen?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstain_reason": null,
+      "coverage": null,
+      "answer_claims": [
+        "De noodlijn voor veldreparatieploegen wordt alleen gebeld na goedkeuring door de duty manager."
+      ],
+      "answer_text": "De noodlijn voor veldreparatieploegen wordt alleen gebeld na goedkeuring door de duty manager.",
+      "cited_chunk_ids": [
+        "SYN-TEL-NOC@1.0#0001"
+      ],
+      "retrieved_chunk_ids": [
+        "OFF-TW@2026-08-15#0099",
+        "SYN-TEL-NOC@1.0#0001",
+        "OFF-EECC@2018#0446",
+        "OFF-EECC@2018#0441",
+        "OFF-EECC@2018#0442",
+        "OFF-EECC@2018#0448",
+        "OFF-ROAM@2022#0071",
+        "OFF-EECC@2018#0550",
+        "OFF-EECC@2018#0443",
+        "OFF-EECC@2018#0445"
+      ],
+      "proposed_claims": [
+        {
+          "text": "De noodlijn voor veldreparatieploegen wordt alleen gebeld na goedkeuring door de duty manager.",
+          "chunk_ids": [
+            "SYN-TEL-NOC@1.0#0001"
+          ]
+        }
+      ],
+      "rejected": [],
+      "conflicts": [],
+      "checks": {
+        "citation_exists": true,
+        "in_retrieved_set": true,
+        "label_correct": true,
+        "abstain_correct": true,
+        "conflict_flagged": true
+      },
+      "points_covered": true,
+      "passed": true
+    }
+  ]
+}

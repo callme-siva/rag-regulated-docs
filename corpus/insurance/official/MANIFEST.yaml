@@ -1,0 +1,19 @@
+sources:
+- doc_id: OFF-IDD
+  celex: 32016L0097
+  sha256: 42af858eb44a6a40b0815dea5871aa1426ac9619d153579f01f5410d62b1cb3a
+  retrieved_on: '2026-10-30'
+  html_file: data/official/OFF-IDD.html
+  markdown_file: corpus/insurance/official/OFF-IDD.md
+- doc_id: OFF-IDD-AMD
+  celex: 32018L0411
+  sha256: 064fc8de01bf3589ba4c59212eda91f053d36defa89e02c5bfc850510e978b33
+  retrieved_on: '2026-10-30'
+  html_file: data/official/OFF-IDD-AMD.html
+  markdown_file: corpus/insurance/official/OFF-IDD-AMD.md
+- doc_id: OFF-SOLV2-AMD
+  celex: 32025L0002
+  sha256: e807fa1b344e6e10326075e5cc090c40344c8e8fe00348883271dabc9c3d2d6c
+  retrieved_on: '2026-10-30'
+  html_file: data/official/OFF-SOLV2-AMD.html
+  markdown_file: corpus/insurance/official/OFF-SOLV2-AMD.md

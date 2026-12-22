@@ -1,0 +1,611 @@
+{
+  "hash": "dcff113a0c08cab7a0b9d09a7c749df65436146fea78fac5785835468e199fc4",
+  "result": {
+    "dataset_path": "evals/datasets/calibration/banking_calibration_v1.jsonl",
+    "total_pairs": 60,
+    "accuracy": 0.9333333333333333,
+    "cohens_kappa": 0.8666666666666667,
+    "supported_accuracy": 0.9,
+    "unsupported_accuracy": 0.9666666666666667,
+    "accuracy_by_negative_type": {
+      "changed_reference_point": {
+        "total": 2,
+        "correct": 1,
+        "accuracy": 0.5
+      },
+      "contradiction": {
+        "total": 4,
+        "correct": 4,
+        "accuracy": 1.0
+      },
+      "dropped_condition": {
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      },
+      "invented_detail": {
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      },
+      "outdated_fact": {
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      },
+      "overgeneralisation": {
+        "total": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      },
+      "swapped_values": {
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      },
+      "wrong_actor": {
+        "total": 4,
+        "correct": 4,
+        "accuracy": 1.0
+      },
+      "wrong_date": {
+        "total": 5,
+        "correct": 5,
+        "accuracy": 1.0
+      },
+      "wrong_number": {
+        "total": 7,
+        "correct": 7,
+        "accuracy": 1.0
+      },
+      "wrong_version": {
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      }
+    },
+    "note": "against Claude-written draft labels",
+    "results": [
+      {
+        "id": "cal-p01-s",
+        "claim": "A controller must notify a personal data breach to the supervisory authority within 72 hours where feasible.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that the controller must notify the supervisory authority without undue delay and, where feasible, not later than 72 hours."
+      },
+      {
+        "id": "cal-p01-u",
+        "claim": "A controller must notify a personal data breach to the supervisory authority within 24 hours.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_number",
+        "reason": "The passage states the notification must occur within 72 hours, not 24 hours."
+      },
+      {
+        "id": "cal-p02-s",
+        "claim": "The affected person must be told about the breach without undue delay.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that the controller must communicate the breach to the data subject without undue delay when a high risk is likely."
+      },
+      {
+        "id": "cal-p02-u",
+        "claim": "The affected person must be told about the breach within 72 hours in all cases.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "invented_detail",
+        "reason": "The passage states communication must occur 'without undue delay' but does not specify a 72-hour deadline or limit it to all cases."
+      },
+      {
+        "id": "cal-p03-s",
+        "claim": "De verwerkingsverantwoordelijke reageert binnen \u00e9\u00e9n maand na ontvangst van het verzoek.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that the controller must act 'in any event within one month' of receiving a request."
+      },
+      {
+        "id": "cal-p03-u",
+        "claim": "De verwerkingsverantwoordelijke reageert binnen tien werkdagen na ontvangst van het verzoek.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_number",
+        "reason": "The passage states the deadline is 'one month' rather than 'ten working days' as claimed."
+      },
+      {
+        "id": "cal-p04-s",
+        "claim": "For an undertaking the fine can be up to 4 % of worldwide annual turnover if that is higher than EUR 20 million.",
+        "expected": true,
+        "predicted": false,
+        "match": false,
+        "negative_type": null,
+        "reason": "The passage states fines are up to 4% of turnover 'whichever is higher', but does not explicitly state the EUR 20 million threshold applies only when the percentage calculation is lower."
+      },
+      {
+        "id": "cal-p04-u",
+        "claim": "The fine is capped at EUR 20 million for every undertaking.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "dropped_condition",
+        "reason": "The passage states fines are 'up to' 4% of turnover for undertakings, which is not equivalent to a fixed cap of EUR 20 million."
+      },
+      {
+        "id": "cal-p05-s",
+        "claim": "Data portability gives data in a structured, commonly used and machine-readable format.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that data subjects have the right to receive personal data in a structured, commonly used, and machine-readable format."
+      },
+      {
+        "id": "cal-p05-u",
+        "claim": "Data portability gives data only as a printed paper copy.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "contradiction",
+        "reason": "The passage states data must be provided in a machine-readable format, contradicting the claim that it is only available as a printed paper copy."
+      },
+      {
+        "id": "cal-p06-s",
+        "claim": "Pseudonymisation and encryption are named as security measures.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly lists pseudonymisation and encryption as examples of appropriate technical measures under GDPR Article 32."
+      },
+      {
+        "id": "cal-p06-u",
+        "claim": "Encryption of personal data is mandatory for every controller in all cases.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "overgeneralisation",
+        "reason": "The passage states that encryption is required only when appropriate technical measures are needed for a specific risk level, not mandatorily for every controller in all cases."
+      },
+      {
+        "id": "cal-p07-s",
+        "claim": "De AVG is van toepassing vanaf 25 mei 2018.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states the regulation applies from 25 May 2018, which matches the claim."
+      },
+      {
+        "id": "cal-p07-u",
+        "claim": "De AVG is van toepassing vanaf 25 mei 2016.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_date",
+        "reason": "The passage states the regulation applies from May 25, 2018, which contradicts the claim's date of May 25, 2016."
+      },
+      {
+        "id": "cal-p08-s",
+        "claim": "DORA applies from 17 January 2025.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that DORA applies from 17 January 2025."
+      },
+      {
+        "id": "cal-p08-u",
+        "claim": "DORA applies from 16 January 2023.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_date",
+        "reason": "The passage states DORA applies from 17 January 2025, which contradicts the claim's date of 16 January 2023."
+      },
+      {
+        "id": "cal-p09-s",
+        "claim": "Financial entities must have exit strategies for ICT services that support critical or important functions.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that financial entities must put in place exit strategies for ICT services supporting critical or important functions."
+      },
+      {
+        "id": "cal-p09-u",
+        "claim": "Financial entities must have exit strategies for every ICT service they use.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "overgeneralisation",
+        "reason": "The claim is not supported because the passage restricts the requirement to 'critical or important' functions, whereas the claim incorrectly states it applies to 'every' ICT service."
+      },
+      {
+        "id": "cal-p10-s",
+        "claim": "Threat-led penetration testing is done at least every three years.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that financial entities must carry out threat-led penetration testing (TLPT) at least every 3 years."
+      },
+      {
+        "id": "cal-p10-u",
+        "claim": "Threat-led penetration testing is done every year.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_number",
+        "reason": "The passage states that testing must be done at least every 3 years, not every year."
+      },
+      {
+        "id": "cal-p11-s",
+        "claim": "Grote ICT-gerelateerde incidenten worden gemeld aan de relevante bevoegde autoriteit.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that financial entities must report major ICT-related incidents to the relevant competent authority."
+      },
+      {
+        "id": "cal-p11-u",
+        "claim": "Grote ICT-gerelateerde incidenten worden gemeld aan de Europese Commissie.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_actor",
+        "reason": "The passage specifies that reporting must be done to the 'relevant competent authority' rather than the European Commission."
+      },
+      {
+        "id": "cal-p12-s",
+        "claim": "The management body is responsible for implementing the ICT risk management framework arrangements.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that the management body is responsible for the implementation of all arrangements related to the ICT risk management framework."
+      },
+      {
+        "id": "cal-p12-u",
+        "claim": "The ICT department alone approves the ICT risk management framework.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_actor",
+        "reason": "The passage states that the 'management body' approves the framework, not the ICT department alone."
+      },
+      {
+        "id": "cal-p13-s",
+        "claim": "The contract must clearly and completely describe all functions and ICT services provided.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that contractual arrangements must include a 'clear and complete description of all functions and ICT services to be provided.'"
+      },
+      {
+        "id": "cal-p13-u",
+        "claim": "The contract may leave the description of services to a later annex agreed after signing.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "contradiction",
+        "reason": "The passage does not mention leaving service descriptions for a later annex or agreements made after signing."
+      },
+      {
+        "id": "cal-p14-s",
+        "claim": "Chapters I and II of the AI Act apply from 2 February 2025.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that Chapters I and II shall apply from 2 February 2025."
+      },
+      {
+        "id": "cal-p14-u",
+        "claim": "Chapters I and II of the AI Act apply from 2 August 2025.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_date",
+        "reason": "The passage states Chapters I and II apply from 2 February 2025, not 2 August 2025."
+      },
+      {
+        "id": "cal-p15-s",
+        "claim": "De AI-verordening is in het algemeen van toepassing vanaf 2 augustus 2026.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states the regulation applies from 2 August 2026."
+      },
+      {
+        "id": "cal-p15-u",
+        "claim": "De AI-verordening is volledig van toepassing vanaf 1 augustus 2024.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_date",
+        "reason": "The passage states the regulation applies from August 2, 2026, which contradicts the claim's date of August 1, 2024."
+      },
+      {
+        "id": "cal-p16-s",
+        "claim": "The fine mentioned is EUR 35 million.",
+        "expected": true,
+        "predicted": false,
+        "match": false,
+        "negative_type": null,
+        "reason": "The passage states fines are 'up to' EUR 35 million, whereas the claim presents it as a fixed amount."
+      },
+      {
+        "id": "cal-p16-u",
+        "claim": "The fine mentioned is EUR 3.5 million.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_number",
+        "reason": "The passage states fines are 'up to EUR 35 000 000', which contradicts the claim's specific figure of EUR 3.5 million."
+      },
+      {
+        "id": "cal-p17-s",
+        "claim": "Annex III high-risk obligations apply from 2 December 2027.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that Chapter III shall apply from 2 December 2027 regarding AI systems classified as high-risk pursuant to Annex III."
+      },
+      {
+        "id": "cal-p17-u",
+        "claim": "Annex III high-risk obligations apply from 2 August 2026.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "outdated_fact",
+        "reason": "The passage states that high-risk obligations apply from 2 December 2027, not 2 August 2026."
+      },
+      {
+        "id": "cal-p18-s",
+        "claim": "Voor hoog-risicosystemen uit bijlage I geldt 2 augustus 2028.",
+        "expected": true,
+        "predicted": false,
+        "match": false,
+        "negative_type": null,
+        "reason": "The passage does not explicitly state that August 2, 2028 applies to high-risk systems from Annex I."
+      },
+      {
+        "id": "cal-p18-u",
+        "claim": "Voor hoog-risicosystemen uit bijlage I geldt 2 december 2027.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_date",
+        "reason": "The passage does not mention December 27, 2027, nor does it specify a deadline for high-risk systems from Annex I."
+      },
+      {
+        "id": "cal-p19-s",
+        "claim": "Article 50(2) must be met by 2 December 2026 for the systems concerned.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that providers must comply with Article 50(2) by 2 December 2026."
+      },
+      {
+        "id": "cal-p19-u",
+        "claim": "Article 50(2) was abolished by the 2026 amendment.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "contradiction",
+        "reason": "The passage states that providers must comply with Article 50(2) by a specific deadline but does not mention any amendment abolishing the article."
+      },
+      {
+        "id": "cal-p20-s",
+        "claim": "Critical operations have an RTO of at most 4 hours.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that critical banking operations must have an RTO of no more than 4 hours."
+      },
+      {
+        "id": "cal-p20-u",
+        "claim": "Critical operations have an RTO of at most 15 minutes.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "swapped_values",
+        "reason": "The passage states the RTO is no more than 4 hours, which contradicts the claim's assertion of at most 15 minutes."
+      },
+      {
+        "id": "cal-p21-s",
+        "claim": "Continuity plans are tested at least once a year.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that plans must undergo simulations 'at least annually,' which directly supports the claim."
+      },
+      {
+        "id": "cal-p21-u",
+        "claim": "Continuity plans are tested every quarter.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_number",
+        "reason": "The passage states plans are tested at least annually, which contradicts the claim that they are tested every quarter."
+      },
+      {
+        "id": "cal-p22-s",
+        "claim": "Privileged access is recertified every quarter by department risk owners.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that privileged access rights must be reviewed and recertified on a quarterly basis by department risk owners."
+      },
+      {
+        "id": "cal-p22-u",
+        "claim": "Privileged access is recertified every quarter by the external auditor.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_actor",
+        "reason": "The passage states that department risk owners perform the review, not an external auditor."
+      },
+      {
+        "id": "cal-p23-s",
+        "claim": "MFA is required for administrative sessions.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that MFA is strictly required for all administrative sessions."
+      },
+      {
+        "id": "cal-p23-u",
+        "claim": "MFA is required for every employee login, including on-site office workstations.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "overgeneralisation",
+        "reason": "The passage only mandates MFA for administrative sessions and remote connections, not for on-site office workstations."
+      },
+      {
+        "id": "cal-p24-s",
+        "claim": "Kritieke kwetsbaarheden worden binnen 7 kalenderdagen na beschikbaarheid van de patch opgelost.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that critical vulnerabilities must be remediated within 7 calendar days of patch availability."
+      },
+      {
+        "id": "cal-p24-u",
+        "claim": "Kritieke kwetsbaarheden worden binnen 7 werkdagen na ontdekking opgelost.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "changed_reference_point",
+        "reason": "The passage specifies 'calendar days' and 'vendor patch availability,' whereas the claim incorrectly states 'workdays' and 'discovery.'"
+      },
+      {
+        "id": "cal-p25-s",
+        "claim": "High-severity vulnerabilities are patched within 30 calendar days.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that high-severity vulnerabilities must be patched within 30 calendar days."
+      },
+      {
+        "id": "cal-p25-u",
+        "claim": "High-severity vulnerabilities are patched within 3 calendar days.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_number",
+        "reason": "The passage states that high-severity vulnerabilities must be patched within 30 calendar days, which contradicts the claim's assertion of 3 calendar days."
+      },
+      {
+        "id": "cal-p26-s",
+        "claim": "Vulnerabilities are classified with CVSS v3.1.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that discovered vulnerabilities are classified using CVSS v3.1."
+      },
+      {
+        "id": "cal-p26-u",
+        "claim": "Vulnerabilities are classified with CVSS v4.0.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_version",
+        "reason": "The passage states that CVSS v3.1 is used, which contradicts the claim that CVSS v4.0 is used."
+      },
+      {
+        "id": "cal-p27-s",
+        "claim": "Transactiegegevens worden 7 jaar na het einde van de klantrelatie bewaard.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that customer transaction data must be retained for 7 years after the end of the business relationship with the customer."
+      },
+      {
+        "id": "cal-p27-u",
+        "claim": "Transactiegegevens worden 7 jaar na de transactiedatum bewaard.",
+        "expected": false,
+        "predicted": true,
+        "match": false,
+        "negative_type": "changed_reference_point",
+        "reason": "The passage explicitly states that customer transaction data must be retained for 7 years after the end of the business relationship with the customer."
+      },
+      {
+        "id": "cal-p28-s",
+        "claim": "Polder Bank kent vier classificatieniveaus.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that all data within Polder Bank is classified into four formal classification levels."
+      },
+      {
+        "id": "cal-p28-u",
+        "claim": "Polder Bank kent drie classificatieniveaus.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_number",
+        "reason": "The passage states there are four classification levels, while the claim incorrectly asserts there are three."
+      },
+      {
+        "id": "cal-p29-s",
+        "claim": "De Raad van Bestuur stelt de risicotolerantielimieten jaarlijks vast.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that the Board of Directors sets the risk tolerance limits annually."
+      },
+      {
+        "id": "cal-p29-u",
+        "claim": "Het Risicocomit\u00e9 stelt de risicotolerantielimieten vast.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "wrong_actor",
+        "reason": "The passage states the Board of Directors sets the limits, whereas the claim incorrectly attributes this responsibility to the Risk Committee."
+      },
+      {
+        "id": "cal-p30-s",
+        "claim": "De CAB bekrachtigt een noodwijziging binnen 24 uur na implementatie.",
+        "expected": true,
+        "predicted": true,
+        "match": true,
+        "negative_type": null,
+        "reason": "The passage explicitly states that emergency changes require formal CAB approval within 24 hours after implementation."
+      },
+      {
+        "id": "cal-p30-u",
+        "claim": "De CAB moet een noodwijziging vooraf goedkeuren.",
+        "expected": false,
+        "predicted": false,
+        "match": true,
+        "negative_type": "contradiction",
+        "reason": "The passage states that the CAB must formally approve changes within 24 hours after implementation, not give prior approval."
+      }
+    ]
+  }
+}

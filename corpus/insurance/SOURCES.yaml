@@ -1,0 +1,41 @@
+# Insurance corpus: OFFICIAL sources (Wave B spec §2). Facts verified on the official texts on
+# 2026-10-30 (00-Control/WAVE-B-RESEARCH.md); converted by scripts/fetch_official.py.
+# Synthetic documents (Polder Verzekeringen) are fictional.
+
+sources:
+  - id: OFF-IDD
+    label: OFFICIAL
+    title: "Directive (EU) 2016/97 on insurance distribution (IDD)"
+    celex: 32016L0097
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0097
+    official_journal: "OJ L 26, 2.2.2016"
+    entry_into_force: 2016-02-22   # Art. 45: twentieth day after publication
+    application:
+      - {date: 2018-02-23, scope: "Transposition deadline, original text", ref: "Art. 42(1)"}
+    amended_by: [OFF-IDD-AMD]
+    retrieval_date: 2026-10-30
+    languages: [en]
+  - id: OFF-IDD-AMD
+    label: OFFICIAL
+    title: "Directive (EU) 2018/411 amending Directive (EU) 2016/97 (date of application)"
+    celex: 32018L0411
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018L0411
+    official_journal: "OJ L 76, 19.3.2018"
+    entry_into_force: 2018-03-19   # on publication; applies from 2018-02-23
+    application:
+      - {date: 2018-07-01, scope: "Adopt measures", ref: "Art. 42(1) as amended"}
+      - {date: 2018-10-01, scope: "Apply measures at the latest", ref: "Art. 42(1) as amended"}
+    retrieval_date: 2026-10-30
+    languages: [en]
+  - id: OFF-SOLV2-AMD
+    label: OFFICIAL
+    title: "Directive (EU) 2025/2 amending Directive 2009/138/EC (Solvency II)"
+    celex: 32025L0002
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025L0002
+    official_journal: "OJ L, 8.1.2025"
+    entry_into_force: 2025-01-28   # Art. 5: twentieth day after publication
+    application:
+      - {date: 2027-01-29, scope: "Adopt measures", ref: "Art. 4"}
+      - {date: 2027-01-30, scope: "Apply measures", ref: "Art. 4"}
+    retrieval_date: 2026-10-30
+    languages: [en]

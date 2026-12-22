@@ -1,0 +1,39 @@
+# Telecom corpus: OFFICIAL sources (Wave B spec §2). Facts verified on the official texts on
+# 2026-10-30 (00-Control/WAVE-B-RESEARCH.md); full texts in data/official/, converted by
+# scripts/fetch_official.py and scripts/fetch_tw.py. Synthetic documents are fictional.
+
+sources:
+  - id: OFF-EECC
+    label: OFFICIAL
+    title: "Directive (EU) 2018/1972 establishing the European Electronic Communications Code"
+    celex: 32018L1972
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018L1972
+    official_journal: "OJ L 321, 17.12.2018"
+    entry_into_force: 2018-12-20   # Art. 126: third day after publication
+    application:
+      - {date: 2020-12-21, scope: "Transposition measures apply", ref: "Art. 124"}
+    retrieval_date: 2026-10-30
+    languages: [en]
+  - id: OFF-ROAM
+    label: OFFICIAL
+    title: "Regulation (EU) 2022/612 on roaming on public mobile communications networks (recast)"
+    celex: 32022R0612
+    url_en: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0612
+    entry_into_force: 2022-07-01   # Art. 21
+    expiry: 2032-06-30             # Art. 21; stored as effective_to 2032-07-01 (exclusive)
+    application:
+      - {date: 2023-06-01, scope: "Some information duties", ref: "Art. 21"}
+    retrieval_date: 2026-10-30
+    languages: [en]
+  - id: OFF-TW
+    label: OFFICIAL
+    title: "Telecommunicatiewet, hoofdstuk 7"
+    bwb_id: BWBR0009950
+    url_nl: https://wetten.overheid.nl/BWBR0009950/2026-08-15
+    version: "Geldend van 15-08-2026 t/m heden"
+    scope: "Chapter 7 articles only"
+    reuse:
+      - "Auteurswet art. 11: no copyright on statutes (wetten.overheid.nl BWBR0001886, read 2026-10-30)"
+      - "Basis Wetten Bestand (KOOP), licence CC-0 (1.0), data.overheid.nl/dataset/basis-wetten-bestand"
+    retrieval_date: 2026-10-30
+    languages: [nl]

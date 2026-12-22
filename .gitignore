@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data (never commit uploaded or downloaded document files)
+data/
+uploads/
+corpus/**/*.pdf
+corpus/**/*.docx
+corpus/**/*.html
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

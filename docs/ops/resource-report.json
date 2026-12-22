@@ -1,0 +1,30 @@
+{
+  "ram": {
+    "available_mb": 1878.0,
+    "total_mb": 16384.0
+  },
+  "disk": {
+    "total_gb": 228.27,
+    "used_gb": 212.5,
+    "free_gb": 15.77
+  },
+  "database": {
+    "database_size_pretty": "52 MB",
+    "database_size_bytes": 54602899,
+    "documents_count": 21,
+    "document_versions_count": 23,
+    "chunks_count": 2140
+  },
+  "models": [
+    {
+      "name": "qwen3.5:4b",
+      "id": "7f3251fa6878",
+      "size": "4.0 GB"
+    },
+    {
+      "name": "bge-m3:latest",
+      "id": "790764642607",
+      "size": "1.2 GB"
+    }
+  ]
+}

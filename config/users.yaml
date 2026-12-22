@@ -1,0 +1,23 @@
+# Demo users and roles . Demo auth only: the UI sends X-Demo-User, never passwords.
+users:
+  analyst_risk:
+    roles: ["employee", "risk"]
+    display_name: "Risk Analyst"
+  analyst_privacy:
+    roles: ["employee", "privacy"]
+    display_name: "Privacy Analyst"
+  analyst_retail:
+    roles: ["employee", "retail"]
+    display_name: "Retail Banking Analyst"
+  security_officer:
+    roles: ["employee", "security_team"]
+    display_name: "Security Officer"
+  auditor:
+    roles: ["employee", "audit"]
+    display_name: "Internal Auditor"
+  noc_engineer:
+    roles: ["employee", "noc_engineer"]
+    display_name: "NOC Engineer (telecom)"
+  claims_handler:
+    roles: ["employee", "claims_handler"]
+    display_name: "Claims Handler (insurance)"

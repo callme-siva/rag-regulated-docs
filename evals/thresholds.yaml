@@ -1,0 +1,37 @@
+# set from baseline evals/reports/2026-10-29-baseline/report.md; not tuned
+# run_date 2026-10-29 · model qwen3.5:4b · embeddings bge-m3 (comments: the file holds numbers only)
+
+thresholds:
+  abstention_similarity_threshold: 0.45
+  mean_recall_at_5: 0.95
+  mean_recall_at_10: 0.95
+  mean_mrr: 0.80
+  mean_ndcg_at_10: 0.85
+  deterministic_checks:
+    citation_exists: 1.0
+    authorised: 1.0
+    version_valid: 1.0
+    abstain_correct: 0.90
+    conflict_flagged: 0.90
+  judge_calibration:
+    cohens_kappa: 0.80
+    accuracy: 0.90
+    supported_accuracy: 0.85
+    unsupported_accuracy: 0.90
+
+baseline_observed:
+  total_cases: 66
+  passed_cases: 57
+  deterministic_pass_rate: 0.8636
+  mean_recall_at_5: 0.9732
+  mean_recall_at_10: 0.9732
+  mean_mrr: 0.8369
+  mean_ndcg_at_10: 0.8635
+  citation_exists: 1.0
+  authorised: 1.0
+  version_valid: 1.0
+  abstain_correct: 0.9242
+  conflict_flagged: 0.9394
+  judge_cohens_kappa: 0.8667
+  judge_accuracy: 0.9333
+

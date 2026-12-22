@@ -1,0 +1,585 @@
+{
+  "run_date": "2026-10-30",
+  "dataset": "evals/datasets/telecom/dev/telecom_dev_v1.jsonl",
+  "cases": 38,
+  "cases_with_identifiers": 10,
+  "summary": {
+    "off": {
+      "recall@5": 0.9736842105263158,
+      "mrr": 0.9166666666666667,
+      "ndcg@10": 0.9313891910714309,
+      "code_chunk@1": 1.0
+    },
+    "on": {
+      "recall@5": 0.9736842105263158,
+      "mrr": 0.9166666666666667,
+      "ndcg@10": 0.9313891910714309,
+      "code_chunk@1": 1.0
+    }
+  },
+  "top5_changed": [],
+  "per_case": [
+    {
+      "id": "tk-001",
+      "identifiers": [
+        "PT-FIB-1000"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-002",
+      "identifiers": [
+        "PT-FIB-1000"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-003",
+      "identifiers": [
+        "PT-MOB-25GB"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-004",
+      "identifiers": [
+        "PT-MOB-20GB"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "SYN-TEL-PORT",
+        "OFF-EECC",
+        "OFF-ROAM"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "SYN-TEL-PORT",
+        "OFF-EECC",
+        "OFF-ROAM"
+      ]
+    },
+    {
+      "id": "tk-005",
+      "identifiers": [
+        "PT-MOB-20GB"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-006",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "SYN-TEL-KLANT",
+        "SYN-TEL-PORT",
+        "OFF-EECC",
+        "OFF-ROAM"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "SYN-TEL-KLANT",
+        "SYN-TEL-PORT",
+        "OFF-EECC",
+        "OFF-ROAM"
+      ]
+    },
+    {
+      "id": "tk-007",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "SYN-TEL-PORT",
+        "SYN-TEL-KLANT",
+        "OFF-EECC",
+        "OFF-TW"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "SYN-TEL-PORT",
+        "SYN-TEL-KLANT",
+        "OFF-EECC",
+        "OFF-TW"
+      ]
+    },
+    {
+      "id": "tk-008",
+      "identifiers": [
+        "PT-FIB-500"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-TW"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "OFF-TW"
+      ]
+    },
+    {
+      "id": "tk-009",
+      "identifiers": [
+        "PT-FIB-500"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "SYN-TEL-KLANT",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-ROAM",
+        "SYN-TEL-KLANT",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-010",
+      "identifiers": [
+        "PT-FIB-1000"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-EECC",
+        "SYN-TEL-BUL-3"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-EECC",
+        "SYN-TEL-BUL-3"
+      ]
+    },
+    {
+      "id": "tk-011",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-KLANT",
+        "SYN-TEL-PORT",
+        "OFF-TW",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-KLANT",
+        "SYN-TEL-PORT",
+        "OFF-TW",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-012",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-KLANT",
+        "SYN-TEL-PORT",
+        "OFF-EECC",
+        "OFF-TW"
+      ],
+      "docs_on": [
+        "SYN-TEL-KLANT",
+        "SYN-TEL-PORT",
+        "OFF-EECC",
+        "OFF-TW"
+      ]
+    },
+    {
+      "id": "tk-013",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-KLANT",
+        "OFF-TW",
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-KLANT",
+        "OFF-TW",
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-014",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-EECC",
+        "SYN-TEL-KLANT",
+        "SYN-TEL-PORT",
+        "OFF-ROAM"
+      ],
+      "docs_on": [
+        "OFF-EECC",
+        "SYN-TEL-KLANT",
+        "SYN-TEL-PORT",
+        "OFF-ROAM"
+      ]
+    },
+    {
+      "id": "tk-015",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-KLANT",
+        "OFF-TW",
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-KLANT",
+        "OFF-TW",
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-016",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-017",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-018",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-019",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-PORT",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-020",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-BUL-1",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-3",
+        "OFF-EECC",
+        "OFF-ROAM"
+      ],
+      "docs_on": [
+        "SYN-TEL-BUL-1",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-3",
+        "OFF-EECC",
+        "OFF-ROAM"
+      ]
+    },
+    {
+      "id": "tk-021",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-BUL-1",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-4",
+        "SYN-TEL-BUL-3",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-BUL-1",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-4",
+        "SYN-TEL-BUL-3",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-022",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-BUL-3",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-1",
+        "OFF-TW",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-BUL-3",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-1",
+        "OFF-TW",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-023",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-BUL-1",
+        "SYN-TEL-BUL-4",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-3",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "SYN-TEL-BUL-1",
+        "SYN-TEL-BUL-4",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-3",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-025",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-EECC",
+        "OFF-TW"
+      ],
+      "docs_on": [
+        "OFF-EECC",
+        "OFF-TW"
+      ]
+    },
+    {
+      "id": "tk-026",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-EECC",
+        "SYN-TEL-TARIFF",
+        "OFF-TW"
+      ],
+      "docs_on": [
+        "OFF-EECC",
+        "SYN-TEL-TARIFF",
+        "OFF-TW"
+      ]
+    },
+    {
+      "id": "tk-027",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-TW",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "OFF-TW",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-028",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-TW",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "OFF-TW",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-029",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-TW",
+        "SYN-TEL-KLANT",
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "OFF-TW",
+        "SYN-TEL-KLANT",
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-030",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-EECC"
+      ],
+      "docs_on": [
+        "OFF-EECC"
+      ]
+    },
+    {
+      "id": "tk-031",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-ROAM"
+      ],
+      "docs_on": [
+        "OFF-ROAM"
+      ]
+    },
+    {
+      "id": "tk-032",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-EECC",
+        "OFF-TW"
+      ],
+      "docs_on": [
+        "OFF-EECC",
+        "OFF-TW"
+      ]
+    },
+    {
+      "id": "tk-033",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-ROAM"
+      ],
+      "docs_on": [
+        "OFF-ROAM"
+      ]
+    },
+    {
+      "id": "tk-034",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-ROAM"
+      ],
+      "docs_on": [
+        "OFF-ROAM"
+      ]
+    },
+    {
+      "id": "tk-035",
+      "identifiers": [],
+      "docs_off": [
+        "OFF-TW",
+        "OFF-EECC",
+        "SYN-TEL-PORT"
+      ],
+      "docs_on": [
+        "OFF-TW",
+        "OFF-EECC",
+        "SYN-TEL-PORT"
+      ]
+    },
+    {
+      "id": "tk-038",
+      "identifiers": [
+        "PT-FIB-1000"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-EECC",
+        "OFF-ROAM",
+        "OFF-TW"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-EECC",
+        "OFF-ROAM",
+        "OFF-TW"
+      ]
+    },
+    {
+      "id": "tk-039",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-KLANT",
+        "OFF-TW"
+      ],
+      "docs_on": [
+        "SYN-TEL-KLANT",
+        "OFF-TW"
+      ]
+    },
+    {
+      "id": "tk-040",
+      "identifiers": [
+        "PT-MOB-10GB"
+      ],
+      "docs_off": [
+        "SYN-TEL-TARIFF",
+        "OFF-EECC",
+        "OFF-ROAM"
+      ],
+      "docs_on": [
+        "SYN-TEL-TARIFF",
+        "OFF-EECC",
+        "OFF-ROAM"
+      ]
+    },
+    {
+      "id": "tk-042",
+      "identifiers": [],
+      "docs_off": [
+        "SYN-TEL-NOC",
+        "SYN-TEL-BUL-1",
+        "SYN-TEL-PORT",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-4"
+      ],
+      "docs_on": [
+        "SYN-TEL-NOC",
+        "SYN-TEL-BUL-1",
+        "SYN-TEL-PORT",
+        "SYN-TEL-BUL-2",
+        "SYN-TEL-BUL-4"
+      ]
+    }
+  ]
+}
