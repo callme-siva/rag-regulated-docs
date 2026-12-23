@@ -1,6 +1,7 @@
 """FastAPI entry point. Run: uv run uvicorn knowledgeops.api.app:app"""
 
 import json
+import secrets
 import uuid
 from collections.abc import Awaitable, Callable
 from datetime import date, datetime, time
@@ -10,12 +11,21 @@ from urllib.parse import urlsplit
 
 import psycopg
 import yaml
-from fastapi import FastAPI, File, Form, Header, HTTPException, Request, Response, UploadFile
+from fastapi import (
+    Depends,
+    FastAPI,
+    File,
+    Form,
+    HTTPException,
+    Request,
+    Response,
+    UploadFile,
+)
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from knowledgeops import __version__
-from knowledgeops.config import Settings, get_settings
+from knowledgeops.config import AuthMode, Settings, get_settings
 from knowledgeops.core.as_of import resolve_as_of
 from knowledgeops.core.language import detect_language
 from knowledgeops.db.health import database_ok
@@ -45,6 +55,22 @@ USERS_FILE = CONFIG_DIR / "users.yaml"
 
 
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1", "testserver"}  # testserver: FastAPI TestClient
+
+
+DOCUMENT_MANAGER = "document_manager"
+
+
+def is_from_gateway(request: Request, settings: Settings) -> bool:
+    """True when the request carries the secret that only the login gateway knows."""
+    expected = settings.gateway_secret.get_secret_value() if settings.gateway_secret else ""
+    sent = request.headers.get("x-gateway-secret", "")
+    return bool(expected) and secrets.compare_digest(sent.encode(), expected.encode())
+
+
+def request_user(request: Request, settings: Settings) -> str | None:
+    """The user name. In gateway mode only the gateway can set it; a name in the body is ignored."""
+    header = "x-forwarded-user" if settings.auth_mode is AuthMode.GATEWAY else "x-demo-user"
+    return request.headers.get(header) or None
 
 
 def is_local_request(request: Request) -> bool:
@@ -106,12 +132,25 @@ def create_app(
     app = FastAPI(title="RAG for Regulated Docs", version=__version__)
 
     @app.middleware("http")
-    async def local_requests_only(
+    async def trusted_requests_only(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
-        if not is_local_request(request):
+        if settings.auth_mode is AuthMode.GATEWAY:
+            if request.url.path != "/health/live" and not is_from_gateway(request, settings):
+                return JSONResponse({"detail": "gateway_required"}, status_code=401)
+        elif not is_local_request(request):
             return JSONResponse({"detail": "forbidden_foreign_origin"}, status_code=403)
         return await call_next(request)
+
+    def document_manager(request: Request) -> str:
+        """Only a document manager may add, follow or delete documents."""
+        user = request_user(request, settings)
+        roles = load_user_roles(user, settings) if user else None
+        if user is None or roles is None:
+            raise HTTPException(status_code=403, detail="forbidden_unknown_user")
+        if DOCUMENT_MANAGER not in roles:
+            raise HTTPException(status_code=403, detail="forbidden_not_document_manager")
+        return user
 
     @app.get("/health/live")
     def live() -> dict[str, str]:
@@ -137,6 +176,7 @@ def create_app(
     async def upload_document(
         file: UploadFile = File(...),
         metadata: str = Form(...),
+        user: str = Depends(document_manager),
     ) -> dict[str, Any]:
         """Upload a document and enqueue an ingestion job."""
         content = await file.read(MAX_FILE_SIZE + 1)
@@ -166,10 +206,15 @@ def create_app(
             row = cur.fetchone()
             assert row is not None
             job_id = row[0]
+            conn.execute(
+                """INSERT INTO audit_log (event_type, doc_id, details)
+                   VALUES ('document_uploaded', %s, %s)""",
+                (meta.doc_id, json.dumps({"job_id": job_id, "user": user})),
+            )
 
         return {"job_id": job_id, "status": "queued"}
 
-    @app.get("/jobs/{job_id}")
+    @app.get("/jobs/{job_id}", dependencies=[Depends(document_manager)])
     def get_job(job_id: int) -> dict[str, Any]:
         """Get the status of an ingestion job."""
         with psycopg.connect(settings.database_url) as conn:
@@ -192,14 +237,16 @@ def create_app(
             }
 
     @app.get("/users")
-    def list_users() -> dict[str, Any]:
-        """Demo users for the UI switcher: ids and display names, never roles."""
+    def list_users(request: Request) -> dict[str, Any]:
+        """Users the app may act as: all demo users, or only the person who logged in."""
+        me = request_user(request, settings) if settings.auth_mode is AuthMode.GATEWAY else None
         users_path = settings.users_file or USERS_FILE
         data = yaml.safe_load(users_path.read_text(encoding="utf-8")) or {}
         return {
             "users": [
                 {"id": uid, "display_name": str(u.get("display_name", uid))}
                 for uid, u in (data.get("users") or {}).items()
+                if settings.auth_mode is AuthMode.DEMO or uid == me
             ]
         }
 
@@ -209,7 +256,7 @@ def create_app(
         return {"sectors": sorted(SECTORS)}
 
     @app.delete("/documents/{doc_id}")
-    def delete_document(doc_id: str) -> dict[str, Any]:
+    def delete_document(doc_id: str, user: str = Depends(document_manager)) -> dict[str, Any]:
         """Remove a document, its versions, chunks and vectors."""
         with psycopg.connect(settings.database_url) as conn:
             with conn.transaction():
@@ -232,7 +279,7 @@ def create_app(
                 conn.execute(
                     """INSERT INTO audit_log (event_type, doc_id, details)
                        VALUES ('document_deleted', %s, %s)""",
-                    (doc_id, json.dumps({"deleted_count": deleted_count})),
+                    (doc_id, json.dumps({"deleted_count": deleted_count, "user": user})),
                 )
 
         if deleted_count == 0:
@@ -243,11 +290,13 @@ def create_app(
     @app.post("/ask")
     def ask_question(
         req: AskRequest,
-        x_demo_user: str | None = Header(default=None),
+        request: Request,
     ) -> dict[str, Any]:
         """Query endpoint implementing the RAG query pipeline."""
         trace_id = str(uuid.uuid4())
-        effective_user = x_demo_user or req.user
+        effective_user = request_user(request, settings)
+        if settings.auth_mode is AuthMode.DEMO:
+            effective_user = effective_user or req.user
         user_roles = load_user_roles(effective_user, settings) if effective_user else None
         if user_roles is None:
             raise HTTPException(status_code=403, detail="forbidden_unknown_user")

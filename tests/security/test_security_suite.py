@@ -335,6 +335,7 @@ def test_deleted_document_is_gone_everywhere(settings: Settings) -> None:
         "/documents",
         files={"file": ("t.md", text, "text/markdown")},
         data={"metadata": json.dumps(meta)},
+        headers={"X-Demo-User": "document_manager"},
     )
     assert r.status_code == 202
     for _ in range(20):
@@ -343,7 +344,10 @@ def test_deleted_document_is_gone_everywhere(settings: Settings) -> None:
             break
     old = _chunk_ids(settings, doc_id)
     assert old, "test document must be ingested"
-    assert c.delete(f"/documents/{doc_id}").status_code == 200
+    assert (
+        c.delete(f"/documents/{doc_id}", headers={"X-Demo-User": "document_manager"}).status_code
+        == 200
+    )
     with psycopg.connect(settings.database_url) as conn:
         for sql in (
             "SELECT count(*) FROM documents WHERE doc_id = %s",

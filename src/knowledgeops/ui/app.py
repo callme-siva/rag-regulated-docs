@@ -9,9 +9,11 @@ from typing import Any
 import httpx
 import streamlit as st
 
+from knowledgeops.config import AuthMode, get_settings
 from knowledgeops.ui.palette import get_theme_colors
 
-API_BASE_URL = "http://127.0.0.1:8000"
+API_BASE_URL = get_settings().api_url.rstrip("/")
+GATEWAY = get_settings().auth_mode is AuthMode.GATEWAY
 REPORTS_DIR = Path(__file__).resolve().parents[3] / "evals" / "reports"
 
 # Sample questions: the same inputs scripts/record_demo.py records, so they also work in replay
@@ -145,9 +147,22 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# Behind a login gateway the app passes on what the gateway sent. The API checks it, so opening
+# this app without the gateway gives no access.
+login_headers: dict[str, str] = {}
+if GATEWAY:
+    for name in ("X-Forwarded-User", "X-Gateway-Secret"):
+        value = st.context.headers.get(name)
+        if value:
+            login_headers[name] = value
+
 api_ready_data: dict[str, Any] = {}
 try:
-    api_ready_data = httpx.get(f"{API_BASE_URL}/health/ready", timeout=2.0).json()
+    ready_response = httpx.get(f"{API_BASE_URL}/health/ready", headers=login_headers, timeout=2.0)
+    if ready_response.status_code == 401:
+        st.error("Please open this app through the login page.")
+        st.stop()
+    api_ready_data = ready_response.json()
 except Exception:
     st.error("The API is not running. Start it with `uv run uvicorn knowledgeops.api.app:app`.")
     st.stop()
@@ -180,8 +195,13 @@ elif api_ready_data.get("run_mode") == "replay":
     st.info("Replay mode: sample questions use recorded model answers; other questions abstain.")
 
 # sectors and users come from the API, never hard-coded
-sectors: list[str] = httpx.get(f"{API_BASE_URL}/sectors", timeout=2.0).json()["sectors"]
-demo_users = httpx.get(f"{API_BASE_URL}/users", timeout=2.0).json()["users"]
+sectors: list[str] = httpx.get(
+    f"{API_BASE_URL}/sectors", headers=login_headers, timeout=2.0
+).json()["sectors"]
+demo_users = httpx.get(f"{API_BASE_URL}/users", headers=login_headers, timeout=2.0).json()["users"]
+if not demo_users:
+    st.error("You are logged in, but you have no access yet. Ask the administrator to add you.")
+    st.stop()
 user_ids = [u["id"] for u in demo_users]
 user_labels = {u["id"]: f"{u['display_name']} ({u['id']})" for u in demo_users}
 
@@ -351,11 +371,12 @@ with tab_query:
         )
     with col_user:
         user_choice = st.selectbox(
-            "Demo user (role switcher)",
+            "Logged in as" if GATEWAY else "Demo user (role switcher)",
             user_ids,
             key="user",
             format_func=lambda uid: user_labels[uid],
-            help="Demo auth: the X-Demo-User header. Never use passwords.",
+            disabled=GATEWAY,
+            help=None if GATEWAY else "Demo login: a name without a password.",
         )
     with col_date:
         use_custom_date = st.checkbox("Answer as of a specific date", key="use_date")
@@ -407,7 +428,7 @@ with tab_query:
                 resp = httpx.post(
                     f"{API_BASE_URL}/ask",
                     json=payload,
-                    headers={"X-Demo-User": user_choice},
+                    headers=login_headers if GATEWAY else {"X-Demo-User": user_choice},
                     timeout=180.0,
                 )
                 if resp.status_code == 200:

@@ -39,7 +39,7 @@ What this project does not do, or does not do well enough yet.
 
 ## 4. Security & Guardrails Scope
 
-- **Demo login only:** the user is a name sent in a header, without a password. `POST /documents`, `DELETE /documents/{id}` and `GET /jobs/{id}` do not check a user at all. The API answers only requests addressed to this machine and refuses requests from other websites. That protects a laptop demo; it is not authentication.
+- **Demo login by default:** the user is a name sent in a header, without a password. The API answers only requests addressed to this machine and refuses requests from other websites. That protects a laptop demo; it is not authentication. With `AUTH_MODE=gateway` the name comes from a login gateway instead ([runbook](runbook.md#behind-a-login)). The gateway itself is not part of this project. A document manager can delete any document, also one that the role may not read.
 - **Regex-Based Redaction & Injection Screening:**
   - PII masking handles standard Dutch and international identifiers (BSN, IBAN, email, phone, IP) via regular expressions. Unstructured named entities (e.g. uncommon personal names without context) may not be detected by regex patterns alone.
   - Prompt injection screening detects standard imperative directives and jailbreak tokens. Primary security against prompt injection rests on context XML encapsulation (`<passage chunk_id=... label=...>`) and instruction/data separation in system prompts, rather than regex pattern matching alone.

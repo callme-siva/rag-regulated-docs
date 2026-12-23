@@ -104,7 +104,7 @@ One end-to-end test is marked as a known gap: the answer is correct, but it cite
 ## Limitations
 
 - **Not legal advice** and not a compliance tool. It shows evidence; people decide.
-- **Demo login only.** The user is chosen in the app without a password, and uploading or deleting documents needs no login. The API therefore accepts local requests only. Add real authentication before any other use.
+- **Demo login by default.** The user is chosen in the app without a password, so the API accepts local requests only. For real use, put it [behind a login gateway](docs/runbook.md#behind-a-login). Only the document manager role can add or delete documents.
 - **The model can misread a correct source.** Code checks that a citation exists, is allowed and is in force. It does not prove that the passage supports the claim.
 - **Personal data and injection checks use patterns** and will miss some cases.
 - **One question at a time.** With five users at once, answers took about 25 seconds in the middle case.

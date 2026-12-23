@@ -51,7 +51,7 @@ During acceptance testing, multi-layer defense in depth was empirically verified
 
 ## 4. Known Gaps
 
-0. **No real authentication:** the demo user is a header without a password, and uploading or deleting documents needs no user. The API accepts only requests addressed to localhost and refuses other websites (`tests/unit/test_local_requests.py`). Do not expose it on a network.
+0. **No login page of its own:** in demo mode the user is a header without a password, so the API accepts only requests addressed to localhost and refuses other websites (`tests/unit/test_local_requests.py`). Do not expose that mode on a network. In gateway mode every request needs a secret that only the login gateway knows (`tests/unit/test_login.py`). In both modes only a document manager can add or delete documents.
 
 1. **Pattern-Based Injection Screening:**
    - Static regex screening detects common instruction override tokens, but token-manipulation or multilingual jailbreaks may bypass regex. Contextual encapsulation (`<passage>` delimiters and "data, not instructions" system prompts) remains the primary defense.

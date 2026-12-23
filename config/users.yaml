@@ -1,4 +1,5 @@
-# Demo users and roles . Demo auth only: the UI sends X-Demo-User, never passwords.
+# Users and roles. This file never holds passwords.
+# Demo mode: the app lets you pick a user. Gateway mode: the login gateway supplies the name.
 users:
   analyst_risk:
     roles: ["employee", "risk"]
@@ -21,3 +22,6 @@ users:
   claims_handler:
     roles: ["employee", "claims_handler"]
     display_name: "Claims Handler (insurance)"
+  document_manager:
+    roles: ["employee", "document_manager"]
+    display_name: "Document Manager"

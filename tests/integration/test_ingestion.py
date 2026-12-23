@@ -23,7 +23,7 @@ URL = Settings().database_url
 def client() -> TestClient:
     settings = Settings()
     app = create_app(settings)
-    return TestClient(app)
+    return TestClient(app, headers={"X-Demo-User": "document_manager"})
 
 
 def test_metadata_validation_official_requires_fields() -> None:

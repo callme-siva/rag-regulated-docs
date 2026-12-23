@@ -1,27 +1,37 @@
 {
- "0b21995147e5f01cccfca8c23bcd15fbe258b16af176a8888cc3094f48fd193d": {
+ "2c5cc0e085c89877d9e65b31fe9fe29c4350ef6eb1195714b84b40f4ec727e73": {
   "data": {
    "claims": [
     {
      "chunk_ids": [
-      "SYN-TEL-KLANT@1.0#0003"
+      "SYN-TEL-BUL-4@1#0000"
      ],
-     "text": "A customer may cancel the subscription with a notice period of three months following a tacit renewal."
-    },
-    {
-     "chunk_ids": [
-      "OFF-EECC@2018#0406"
-     ],
-     "text": "The contract duration and conditions for termination must be included in the contract summary provided to consumers."
+     "text": "Incident INC-77 has a status of resolved."
     }
    ],
    "missing": ""
   },
   "model": "qwen3.5:4b",
   "recorded_on": "2026-10-30",
-  "text": "{\n  \"claims\": [\n    {\n      \"text\": \"A customer may cancel the subscription with a notice period of three months following a tacit renewal.\",\n      \"chunk_ids\": [\"SYN-TEL-KLANT@1.0#0003\"]\n    },\n    {\n      \"text\": \"The contract duration and conditions for termination must be included in the contract summary provided to consumers.\",\n      \"chunk_ids\": [\"OFF-EECC@2018#0406\"]\n    }\n  ],\n  \"missing\": \"\"\n}"
+  "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Incident INC-77 has a status of resolved.\",\n      \"chunk_ids\": [\"SYN-TEL-BUL-4@1#0000\"]\n    }\n  ],\n  \"missing\": \"\"\n}"
  },
- "0dc3f1ecd971b97ab64ed5b06729dda07d4d8286693bc1a49bf548856f41efba": {
+ "34edd132b30e2fa5e9cfc2ea5a54eb504091137d5da948f0e8a912893257d499": {
+  "data": {
+   "claims": [
+    {
+     "chunk_ids": [
+      "SYN-TEL-TARIFF@2026.1#0003"
+     ],
+     "text": "PT-FIB-1000 costs EUR 59.50 per month."
+    }
+   ],
+   "missing": ""
+  },
+  "model": "qwen3.5:4b",
+  "recorded_on": "2026-10-30",
+  "text": "{\n  \"claims\": [\n    {\n      \"text\": \"PT-FIB-1000 costs EUR 59.50 per month.\",\n      \"chunk_ids\": [\"SYN-TEL-TARIFF@2026.1#0003\"]\n    }\n  ],\n  \"missing\": \"\"\n}"
+ },
+ "53c5cfdf9675b484763ff80cff08110f3511bac9fd4425320a5a2d02fe73e8a0": {
   "data": {
    "claims": [
     {
@@ -40,26 +50,40 @@
    "missing": ""
   },
   "model": "qwen3.5:4b",
-  "recorded_on": "2026-10-30",
+  "recorded_on": "2026-12-23",
   "text": "{\n  \"claims\": [\n    {\n      \"text\": \"The Risk Committee must approve all new outsourcing arrangements.\",\n      \"chunk_ids\": [\"SYN-POL-OUT@2.1#0003\"]\n    },\n    {\n      \"text\": \"Approval authority rests solely with the Risk Committee and cannot be delegated to Procurement.\",\n      \"chunk_ids\": [\"SYN-POL-OUT@2.1#0003\"]\n    }\n  ],\n  \"missing\": \"\"\n}"
  },
- "0fb2870da8c24765194d469f8a1d9d8de58ff658b8f024abbf986c69386ac471": {
+ "568dd00dcbb1ff2c9a63475a8369f0cbb5dd71427772f2b7893f42f91c171094": {
   "data": {
    "claims": [
     {
      "chunk_ids": [
-      "SYN-TEL-BUL-4@1#0000"
+      "SYN-INS-HC-E15@1#0000",
+      "SYN-INS-HC-E15@1#0001"
      ],
-     "text": "Incident INC-77 has a status of resolved."
+     "text": "Flood damage is not covered on 2026-10-01 for postcode area 1012 because the temporary exclusion in endorsement E-15 (effective from 1 September 2026 until 31 December 2026) overrides the flood cover provided by endorsement E-12."
+    },
+    {
+     "chunk_ids": [
+      "SYN-INS-HC-BASE@2025#0005",
+      "SYN-INS-HC-BASE-NL@2025#0003"
+     ],
+     "text": "The general exclusion for flood damage (damage caused by water from rivers, canals or the sea overflowing or breaching dikes) applies to all insured addresses unless an endorsement adds specific flood cover."
+    },
+    {
+     "chunk_ids": [
+      "SYN-INS-HC-E12@1#0000"
+     ],
+     "text": "Flood damage is covered for insured addresses in postcode areas 1011 and 1012 from 1 April 2026 due to endorsement E-12."
     }
    ],
    "missing": ""
   },
   "model": "qwen3.5:4b",
   "recorded_on": "2026-10-30",
-  "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Incident INC-77 has a status of resolved.\",\n      \"chunk_ids\": [\"SYN-TEL-BUL-4@1#0000\"]\n    }\n  ],\n  \"missing\": \"\"\n}"
+  "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Flood damage is not covered on 2026-10-01 for postcode area 1012 because the temporary exclusion in endorsement E-15 (effective from 1 September 2026 until 31 December 2026) overrides the flood cover provided by endorsement E-12.\",\n      \"chunk_ids\": [\n        \"SYN-INS-HC-E15@1#0000\",\n        \"SYN-INS-HC-E15@1#0001\"\n      ]\n    },\n    {\n      \"text\": \"The general exclusion for flood damage (damage caused by water from rivers, canals or the sea overflowing or breaching dikes) applies to all insured addresses unless an endorsement adds specific flood cover.\",\n      \"chunk_ids\": [\n        \"SYN-INS-HC-BASE@2025#0005\",\n        \"SYN-INS-HC-BASE-NL@2025#0003\"\n      ]\n    },\n    {\n      \"text\": \"Flood damage is covered for insured addresses in postcode areas 1011 and 1012 from 1 April 2026 due to endorsement E-12.\",\n      \"chunk_ids\": [\n        \"SYN-INS-HC-E12@1#0000\"\n      ]\n    }\n  ],\n  \"missing\": \"\"\n}"
  },
- "676dba93e025af9b2dbbc04ef9591d1978353aa51b07c560cf5afea0d339c2e4": {
+ "64885b959e2ff90e361c2ed4df2aaf9bcfa0493c522848fa33069fb811746930": {
   "data": {
    "claims": [
     {
@@ -87,7 +111,7 @@
   "recorded_on": "2026-10-30",
   "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Na stilzwijgende verlenging kan de klant het abonnement opzeggen met een opzegtermijn van drie maanden.\",\n      \"chunk_ids\": [\"SYN-TEL-KLANT@1.0#0003\"]\n    },\n    {\n      \"text\": \"De Telecommunicatiewet stelt dat voor een overeenkomst die is aangegaan voor een bepaalde duur, de eindgebruiker de overeenkomst kosteloos kan opzeggen met inachtneming van een opzegtermijn van ten hoogste een maand.\",\n      \"chunk_ids\": [\"OFF-TW@2026-08-15#0024\"]\n    },\n    {\n      \"text\": \"In afwijking van de wettelijke eis voor een maximale termijn van \u00e9\u00e9n maand, kunnen de eindgebruiker (niet zijnde een consument) en de aanbieder op uitdrukkelijk verzoek van de eindgebruiker een opzegtermijn van ten hoogste drie maanden overeenkomen.\",\n      \"chunk_ids\": [\"OFF-TW@2026-08-15#0023\"]\n    }\n  ],\n  \"missing\": \"\"\n}"
  },
- "b31fca69f177ce7216a758a2bf3cc2e01e6782d235cb8e0abd5ef7bb0fef8c88": {
+ "e478dad6e8a3c03375e6673412eef5e45ca2b55ef2ea9c4d045935cbc865eb85": {
   "data": {
    "claims": [
     {
@@ -122,51 +146,5 @@
   "model": "qwen3.5:4b",
   "recorded_on": "2026-10-30",
   "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Flood damage is not covered under the base policy HC-2026 for all addresses, except for specific postcode areas (1011 and 1012) where an endorsement adds coverage.\",\n      \"chunk_ids\": [\"SYN-INS-HC-BASE@2025#0005\", \"SYN-INS-HC-E12@1#0000\"]\n    },\n    {\n      \"text\": \"The base policy HC-2026 excludes damage caused by water from rivers, canals, or the sea overflowing or breaching dikes.\",\n      \"chunk_ids\": [\"SYN-INS-HC-BASE@2025#0005\", \"SYN-INS-HC-BASE-NL@2025#0003\"]\n    },\n    {\n      \"text\": \"Flood damage is covered for insured addresses in postcode areas 1011 and 1012 if an endorsement (E-12) adds flood cover.\",\n      \"chunk_ids\": [\"SYN-INS-HC-E12@1#0000\"]\n    },\n    {\n      \"text\": \"The coverage under the flood endorsement is limited to EUR 50,000 per event.\",\n      \"chunk_ids\": [\"SYN-INS-HC-E12@1#0001\"]\n    }\n  ],\n  \"missing\": \"\"\n}"
- },
- "dd95d52e9ae54c7a47b20baa1543517f802fe15e912c9743f9be4fd2879d51a6": {
-  "data": {
-   "claims": [
-    {
-     "chunk_ids": [
-      "SYN-INS-HC-E15@1#0000",
-      "SYN-INS-HC-E15@1#0001"
-     ],
-     "text": "Flood damage is not covered on 2026-10-01 for postcode area 1012 because the temporary exclusion in endorsement E-15 (effective from 1 September 2026 until 31 December 2026) overrides the flood cover provided by endorsement E-12."
-    },
-    {
-     "chunk_ids": [
-      "SYN-INS-HC-BASE@2025#0005",
-      "SYN-INS-HC-BASE-NL@2025#0003"
-     ],
-     "text": "The general exclusion for flood damage (damage caused by water from rivers, canals or the sea overflowing or breaching dikes) applies to all insured addresses unless an endorsement adds specific flood cover."
-    },
-    {
-     "chunk_ids": [
-      "SYN-INS-HC-E12@1#0000"
-     ],
-     "text": "Flood damage is covered for insured addresses in postcode areas 1011 and 1012 from 1 April 2026 due to endorsement E-12."
-    }
-   ],
-   "missing": ""
-  },
-  "model": "qwen3.5:4b",
-  "recorded_on": "2026-10-30",
-  "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Flood damage is not covered on 2026-10-01 for postcode area 1012 because the temporary exclusion in endorsement E-15 (effective from 1 September 2026 until 31 December 2026) overrides the flood cover provided by endorsement E-12.\",\n      \"chunk_ids\": [\n        \"SYN-INS-HC-E15@1#0000\",\n        \"SYN-INS-HC-E15@1#0001\"\n      ]\n    },\n    {\n      \"text\": \"The general exclusion for flood damage (damage caused by water from rivers, canals or the sea overflowing or breaching dikes) applies to all insured addresses unless an endorsement adds specific flood cover.\",\n      \"chunk_ids\": [\n        \"SYN-INS-HC-BASE@2025#0005\",\n        \"SYN-INS-HC-BASE-NL@2025#0003\"\n      ]\n    },\n    {\n      \"text\": \"Flood damage is covered for insured addresses in postcode areas 1011 and 1012 from 1 April 2026 due to endorsement E-12.\",\n      \"chunk_ids\": [\n        \"SYN-INS-HC-E12@1#0000\"\n      ]\n    }\n  ],\n  \"missing\": \"\"\n}"
- },
- "e2f045112db6da274365d5a3b1b2609dbf3d1fd275681511e7310ba8bf78ce98": {
-  "data": {
-   "claims": [
-    {
-     "chunk_ids": [
-      "SYN-TEL-TARIFF@2026.1#0003"
-     ],
-     "text": "PT-FIB-1000 costs EUR 59.50 per month."
-    }
-   ],
-   "missing": ""
-  },
-  "model": "qwen3.5:4b",
-  "recorded_on": "2026-10-30",
-  "text": "{\n  \"claims\": [\n    {\n      \"text\": \"PT-FIB-1000 costs EUR 59.50 per month.\",\n      \"chunk_ids\": [\"SYN-TEL-TARIFF@2026.1#0003\"]\n    }\n  ],\n  \"missing\": \"\"\n}"
  }
 }
